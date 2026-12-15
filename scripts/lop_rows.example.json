@@ -1,0 +1,10 @@
+{
+  "title": "Log of Patients",
+  "legend": [["Internal Medicine · 15", "IM"], ["Infectious Disease · 10", "ID"], ["Dermatology · 5", "Derma"]],
+  "fill": { "IM": "DCEBF8", "ID": "E3F1DF", "Derma": "F4E3F0" },
+  "rows": [
+    ["IM", "", "", "", "", "", "", ""],
+    ["ID", "", "", "", "", "", "", ""],
+    ["Derma", "", "", "", "", "", "", ""]
+  ]
+}

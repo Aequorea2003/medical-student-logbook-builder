@@ -1,0 +1,235 @@
+{
+  "studentName": "Student Name",
+  "studentId": "0000000",
+  "group": "A1",
+  "university": "Your University \u00b7 College of Medicine",
+  "coverKicker": "Internal Medicine",
+  "coverTitle": "Logbook",
+  "theme": "blue",
+  "font": "Georgia",
+  "align": "center",
+  "output": "both",
+  "coverPhoto": "",
+  "sections": [
+    {
+      "title": "Log of Patients",
+      "items": [
+        {
+          "type": "blank"
+        }
+      ]
+    },
+    {
+      "title": "Case Write-ups",
+      "subtitle": "Example section",
+      "items": [
+        {
+          "type": "form",
+          "spec": {
+            "title": "Case Write-up Form",
+            "subtitle": "Example form \u00b7 rebuilt from your own logbook",
+            "info": [
+              [
+                "Date",
+                ""
+              ],
+              [
+                "Hospital / Location",
+                ""
+              ],
+              [
+                "Setting",
+                "In-patient / Out-patient / ER"
+              ],
+              [
+                "File No.",
+                ""
+              ],
+              [
+                "Patient",
+                "Pt __ \u00b7 Gender: M / F \u00b7 Age: ___"
+              ]
+            ],
+            "blocks": [
+              {
+                "heading": "History"
+              },
+              {
+                "subheading": "Chief Complaint"
+              },
+              {
+                "lines": 2
+              },
+              {
+                "subheading": "History of Present Illness"
+              },
+              {
+                "lines": 5
+              },
+              {
+                "subheading": "Past History"
+              },
+              {
+                "lines": 2
+              },
+              {
+                "heading": "Examination"
+              },
+              {
+                "lines": 4
+              },
+              {
+                "heading": "Assessment and Plan",
+                "sub": "Working diagnosis, differentials and management"
+              },
+              {
+                "lines": 5
+              },
+              {
+                "box": "Supervisor's name and signature",
+                "lines": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Procedures",
+      "subtitle": "Example section",
+      "items": [
+        {
+          "type": "form",
+          "spec": {
+            "title": "Procedure Form",
+            "subtitle": "Example form \u00b7 rebuilt from your own logbook",
+            "info": [
+              [
+                "Date",
+                ""
+              ],
+              [
+                "Hospital / Location",
+                ""
+              ]
+            ],
+            "blocks": [
+              {
+                "steps": [
+                  [
+                    "1",
+                    "Confirm patient identity"
+                  ],
+                  [
+                    "2",
+                    "Explain the procedure and obtain consent"
+                  ],
+                  [
+                    "3",
+                    "Clean hands and prepare equipment"
+                  ],
+                  [
+                    "4",
+                    [
+                      "Perform the procedure:",
+                      "- step from your official form",
+                      "- step from your official form"
+                    ]
+                  ],
+                  [
+                    "5",
+                    "Make the patient comfortable and document"
+                  ]
+                ]
+              },
+              {
+                "rating": [
+                  "Preparation",
+                  "Technique",
+                  "Communication",
+                  "Professionalism",
+                  "Overall performance"
+                ],
+                "scale": [
+                  "1 = poor",
+                  "2 = fair",
+                  "3 = good",
+                  "4 = very good",
+                  "5 = excellent"
+                ]
+              },
+              {
+                "studentClose": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Attendance",
+      "items": [
+        {
+          "type": "attendance",
+          "start": "2026-01-04",
+          "weeks": 5,
+          "duties": [
+            "Morning report",
+            "Ward round",
+            "Clinic",
+            "Signature"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Signature Tracker",
+      "divider": false,
+      "items": [
+        {
+          "type": "tracker"
+        }
+      ]
+    }
+  ],
+  "tracker": [
+    {
+      "form": "Case write-up 1",
+      "who": "Consultant"
+    },
+    {
+      "form": "Case write-up 2",
+      "who": "Consultant"
+    },
+    {
+      "form": "Procedure 1",
+      "who": "Resident / nurse"
+    },
+    {
+      "form": "Procedure 2",
+      "who": "Resident / nurse"
+    }
+  ],
+  "card": {
+    "title": "Internal Medicine",
+    "items": [
+      [
+        "Log of Patients",
+        "30"
+      ],
+      [
+        "Case write-ups",
+        "2"
+      ],
+      [
+        "Procedures",
+        "4"
+      ],
+      [
+        "Attendance",
+        "1 / week"
+      ]
+    ],
+    "note": "Check your own requirement table"
+  }
+}

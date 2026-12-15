@@ -1,0 +1,8 @@
+{
+  "_note": "Only fonts that look the same in Word (Windows + Mac) and Google Docs. Offer these by their friendly name.",
+  "Clean":        { "font": "Arial",            "feel": "neutral, modern, very readable" },
+  "Classic":      { "font": "Georgia",          "feel": "elegant serif, warm, bookish" },
+  "Formal":       { "font": "Times New Roman",  "feel": "traditional, academic" },
+  "Friendly":     { "font": "Trebuchet MS",     "feel": "soft, rounded, approachable" },
+  "Wide & clear": { "font": "Verdana",          "feel": "large letters, easy on the eyes" }
+}

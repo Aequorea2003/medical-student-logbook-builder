@@ -1,0 +1,7 @@
+{
+  "blue":   { "strip": ["#083763", "#0C5395", "#5AAAF3", "#50CEFF"], "cover": "#083763", "heading": "0D568C", "sub": "1480D1", "accent": "5AAAF3", "tint": "DCEBF8", "tint3": "B8DAF5", "line": "B9CFE6", "coverText": "9FD3FF", "coverSub": "C9DDF0" },
+  "purple": { "strip": ["#3B1F5E", "#5B2C8F", "#9B6BD3", "#C9A7F0"], "cover": "#3B1F5E", "heading": "4A2577", "sub": "7B4BB7", "accent": "9B6BD3", "tint": "EEE6F8", "tint3": "DCCBF1", "line": "D2C2EA", "coverText": "D9C6F5", "coverSub": "E6DAF7" },
+  "orange": { "strip": ["#7A2E0B", "#C2501A", "#F08A3C", "#FFC27A"], "cover": "#7A2E0B", "heading": "9A3D12", "sub": "D9661F", "accent": "F08A3C", "tint": "FDEBDD", "tint3": "FAD5B8", "line": "F2CBAE", "coverText": "FFD1A8", "coverSub": "FBE0C8" },
+  "green":  { "strip": ["#1E4D2B", "#2E7D4F", "#5DB37E", "#A8DDB5"], "cover": "#1E4D2B", "heading": "24603A", "sub": "3A8F5C", "accent": "5DB37E", "tint": "E3F2E8", "tint3": "C7E6D0", "line": "BFDCC8", "coverText": "BFE8CB", "coverSub": "D6EEDD" },
+  "mix":    { "strip": ["#083763", "#7B4BB7", "#F08A3C", "#5DB37E"], "cover": "#083763", "heading": "0D568C", "sub": "7B4BB7", "accent": "F08A3C", "tint": "E6EEF8", "tint3": "D3DEF0", "line": "C9D3E6", "coverText": "C9D8F0", "coverSub": "DDE5F2" }
+}
