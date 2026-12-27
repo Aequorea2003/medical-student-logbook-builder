@@ -1,0 +1,182 @@
+{
+  "name": "Japandi Calm",
+  "description": "Quiet and natural. Neutral earthy tones, soft curves and very light lines.",
+  "defaults": {
+    "type": "earthy",
+    "main": "terracotta"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "body": "Georgia"
+  },
+  "paper": "FAF7F1",
+  "header": "arc",
+  "cover": {
+    "fullPhoto": false,
+    "photoBox": [
+      90,
+      110,
+      400,
+      300,
+      8
+    ],
+    "logoBox": [
+      90,
+      80,
+      300,
+      80
+    ],
+    "shapes": [
+      {
+        "ellipse": [
+          470,
+          170,
+          200,
+          200
+        ],
+        "fill": "mix:main:0.45",
+        "if": "nophoto"
+      },
+      {
+        "ellipse": [
+          -200,
+          330,
+          1194,
+          900
+        ],
+        "outline": "set0",
+        "width": 2
+      }
+    ],
+    "text": [
+      {
+        "t": "{kicker}",
+        "x": 90,
+        "y": 560,
+        "w": 600,
+        "size": 16,
+        "lower": true,
+        "ls": 4,
+        "color": "subtext"
+      },
+      {
+        "t": "{title}",
+        "x": 86,
+        "y": 586,
+        "w": 600,
+        "size": 64,
+        "color": "ink"
+      },
+      {
+        "t": "{name}\n{id} · Group {group}",
+        "x": 90,
+        "y": 760,
+        "w": 600,
+        "size": 16,
+        "line": 1.5,
+        "color": "ink"
+      },
+      {
+        "t": "{uni}",
+        "x": 90,
+        "y": 1050,
+        "w": 600,
+        "size": 13,
+        "ls": 1,
+        "color": "subtext"
+      }
+    ]
+  },
+  "divider": {
+    "number": "digits",
+    "decorBox": [
+      347,
+      250,
+      100,
+      100
+    ],
+    "shapes": [
+      {
+        "curve": [
+          [
+            247,
+            500
+          ],
+          [
+            247,
+            300
+          ],
+          [
+            547,
+            300
+          ],
+          [
+            547,
+            500
+          ]
+        ],
+        "color": "mix:main:0.5",
+        "width": 2
+      }
+    ],
+    "text": [
+      {
+        "t": "{num}",
+        "x": 60,
+        "y": 410,
+        "w": 674,
+        "size": 54,
+        "color": "main",
+        "align": "center"
+      },
+      {
+        "t": "{section}",
+        "x": 60,
+        "y": 508,
+        "w": 674,
+        "size": 32,
+        "color": "ink",
+        "align": "center"
+      },
+      {
+        "t": "{subtitle}",
+        "x": 120,
+        "y": 565,
+        "w": 554,
+        "size": 14,
+        "lower": true,
+        "ls": 2,
+        "color": "subtext",
+        "align": "center",
+        "if": "subtitle"
+      },
+      {
+        "t": "{need} to do   {boxes}",
+        "x": 60,
+        "y": 605,
+        "w": 674,
+        "size": 14,
+        "ls": 1,
+        "color": "subtext",
+        "boxColor": "main",
+        "align": "center",
+        "if": "need"
+      }
+    ]
+  },
+  "form": {
+    "titleAlign": "center",
+    "titleSize": 28,
+    "titleBold": false,
+    "subColor": "subtext",
+    "heading": "plain",
+    "headingBold": false,
+    "headingSize": 19,
+    "info": "tint",
+    "lines": "single",
+    "lineColor": "DDD3C4",
+    "check": "circle",
+    "sig": "box",
+    "pageNumber": "center"
+  }
+}

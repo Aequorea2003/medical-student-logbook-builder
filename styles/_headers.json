@@ -1,0 +1,485 @@
+{
+ "_note": "Header presets. Any style can use any of these with \"header\": \"name\". Shapes use a 794 px wide page; colours are palette roles. Text placeholders: {num} section number, {section} section title, {kicker} block name.",
+ "none": {
+  "label": "No header",
+  "h": 0,
+  "shapes": []
+ },
+ "line": {
+  "label": "Thin line",
+  "h": 50,
+  "shapes": [
+   {
+    "line": [
+     [
+      78,
+      34
+     ],
+     [
+      716,
+      34
+     ]
+    ],
+    "color": "main",
+    "width": 2
+   }
+  ]
+ },
+ "corner": {
+  "label": "Corner block",
+  "h": 54,
+  "shapes": [
+   {
+    "rect": [
+     0,
+     0,
+     196,
+     54
+    ],
+    "fill": "main"
+   }
+  ],
+  "text": [
+   {
+    "t": "{num} — {section}",
+    "x": 220,
+    "y": 19,
+    "w": 500,
+    "size": 13,
+    "bold": true,
+    "caps": true,
+    "ls": 1,
+    "color": "ink"
+   }
+  ]
+ },
+ "side": {
+  "label": "Side band",
+  "h": 1123,
+  "shapes": [
+   {
+    "rect": [
+     0,
+     0,
+     16,
+     1123
+    ],
+    "fill": "main"
+   }
+  ]
+ },
+ "double": {
+  "label": "Double rule",
+  "h": 50,
+  "shapes": [
+   {
+    "line": [
+     [
+      60,
+      33
+     ],
+     [
+      734,
+      33
+     ]
+    ],
+    "color": "main",
+    "width": 1.2
+   },
+   {
+    "line": [
+     [
+      60,
+      37.5
+     ],
+     [
+      734,
+      37.5
+     ]
+    ],
+    "color": "main",
+    "width": 1.2
+   }
+  ]
+ },
+ "wave": {
+  "label": "Soft wave",
+  "h": 72,
+  "shapes": [
+   {
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      794,
+      0
+     ],
+     [
+      794,
+      0
+     ],
+     [
+      794,
+      18
+     ],
+     [
+      794,
+      34
+     ],
+     [
+      794,
+      34
+     ],
+     [
+      700,
+      62
+     ],
+     [
+      620,
+      22
+     ],
+     [
+      520,
+      40
+     ],
+     [
+      420,
+      58
+     ],
+     [
+      330,
+      66
+     ],
+     [
+      230,
+      42
+     ],
+     [
+      130,
+      18
+     ],
+     [
+      80,
+      30
+     ],
+     [
+      0,
+      50
+     ]
+    ],
+    "fill": "set3",
+    "close": true
+   },
+   {
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      794,
+      0
+     ],
+     [
+      794,
+      0
+     ],
+     [
+      794,
+      10
+     ],
+     [
+      794,
+      18
+     ],
+     [
+      794,
+      18
+     ],
+     [
+      690,
+      40
+     ],
+     [
+      600,
+      8
+     ],
+     [
+      500,
+      24
+     ],
+     [
+      400,
+      40
+     ],
+     [
+      300,
+      44
+     ],
+     [
+      200,
+      24
+     ],
+     [
+      100,
+      4
+     ],
+     [
+      60,
+      14
+     ],
+     [
+      0,
+      30
+     ]
+    ],
+    "fill": "set0",
+    "close": true
+   }
+  ]
+ },
+ "arc": {
+  "label": "Gentle arc",
+  "h": 60,
+  "shapes": [
+   {
+    "curve": [
+     [
+      60,
+      44
+     ],
+     [
+      260,
+      6
+     ],
+     [
+      534,
+      6
+     ],
+     [
+      734,
+      40
+     ]
+    ],
+    "color": "line",
+    "width": 2
+   },
+   {
+    "ellipse": [
+     392,
+     12,
+     10,
+     10
+    ],
+    "fill": "main"
+   }
+  ]
+ },
+ "blob": {
+  "label": "Blob corner",
+  "h": 120,
+  "shapes": [
+   {
+    "blob": [
+     760,
+     10,
+     170,
+     80
+    ],
+    "seed": 4,
+    "fill": "soft"
+   }
+  ]
+ },
+ "curve": {
+  "label": "Curved band",
+  "h": 60,
+  "shapes": [
+   {
+    "curve": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      794,
+      0
+     ],
+     [
+      794,
+      0
+     ],
+     [
+      794,
+      10
+     ],
+     [
+      794,
+      20
+     ],
+     [
+      794,
+      20
+     ],
+     [
+      600,
+      70
+     ],
+     [
+      194,
+      70
+     ],
+     [
+      0,
+      20
+     ]
+    ],
+    "fill": "ink",
+    "close": true
+   }
+  ]
+ },
+ "dotted": {
+  "label": "Dotted line + label",
+  "h": 56,
+  "shapes": [
+   {
+    "line": [
+     [
+      78,
+      46
+     ],
+     [
+      716,
+      46
+     ]
+    ],
+    "color": "mid",
+    "width": 2,
+    "dash": [
+     1,
+     5
+    ]
+   }
+  ],
+  "text": [
+   {
+    "t": "{num} · {section}",
+    "x": 78,
+    "y": 24,
+    "w": 600,
+    "size": 13,
+    "bold": true,
+    "caps": true,
+    "ls": 2,
+    "font": "mono",
+    "color": "subtext",
+    "pre": "[ ",
+    "post": " ]"
+   }
+  ]
+ },
+ "bar": {
+  "label": "Black bar + tag",
+  "h": 52,
+  "shapes": [
+   {
+    "rect": [
+     0,
+     0,
+     794,
+     52
+    ],
+    "fill": "black"
+   },
+   {
+    "rect": [
+     78,
+     13,
+     38,
+     26
+    ],
+    "fill": "accent"
+   }
+  ],
+  "text": [
+   {
+    "t": "{num}",
+    "x": 78,
+    "y": 16,
+    "w": 38,
+    "size": 14,
+    "bold": true,
+    "align": "center",
+    "color": "black"
+   },
+   {
+    "t": "{section}",
+    "x": 130,
+    "y": 17,
+    "w": 560,
+    "size": 13,
+    "bold": true,
+    "caps": true,
+    "ls": 2,
+    "color": "white"
+   }
+  ]
+ },
+ "running": {
+  "label": "Running header text",
+  "h": 56,
+  "every": true,
+  "shapes": [
+   {
+    "line": [
+     [
+      78,
+      52
+     ],
+     [
+      716,
+      52
+     ]
+    ],
+    "color": "line",
+    "width": 1
+   }
+  ],
+  "text": [
+   {
+    "t": "{kicker}",
+    "x": 78,
+    "y": 30,
+    "w": 300,
+    "size": 13,
+    "italic": true,
+    "color": "subtext"
+   },
+   {
+    "t": "{section}",
+    "x": 416,
+    "y": 30,
+    "w": 300,
+    "size": 13,
+    "italic": true,
+    "align": "right",
+    "color": "subtext"
+   }
+  ]
+ }
+}

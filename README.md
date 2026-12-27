@@ -1,54 +1,112 @@
 # Medical Student Logbook Builder
 
-A Claude skill that builds your clinical rotation logbook before your block starts, matched to your university's requirements and in a clean, human-looking design you choose.
+A Claude skill that builds your clinical rotation logbook before your block starts: matched to your university's requirements and forms, in a design you choose, as Word and/or PDF.
 
-![Sample pages](docs/screenshots/00-overview.png)
+![The 8 styles](docs/screenshots/00-styles-overview.png)
 
 ## What it does
-- **Builds your logbook** from your university's official logbook (or from a list of requirements): cover, divider pages, patient assessment, case discussion, clerking, Mini-CEX, DOPS, attendance sheet, Log of Patients.
-- **Your design:** reuse your own past design, or pick a colour theme, font, alignment and cover photo.
-- **Official forms your way:** keep them untouched, just recolour them, or fully redesign them.
+- **Builds your logbook** from your university's official logbook (or a list of requirements). It finds every form (Mini-CEX, DOPS, case discussion, history...), asks how many of each you need, and builds the cover, section pages, contents and forms.
+- **Designs it your way:** 8 styles, 8 colour types and any main colour, colours matched from a picture, 12 header shapes, your own photos and logos. Or send a design you like or an old logbook, and it makes something in that spirit.
+- **Official forms your way:** keep them untouched, just recolour them, redesign them, or rebuild them with a cleaner layout.
 - **Collects your finished cases** and puts them in the right place.
 - **Types up handwriting** from photos.
-- **Proofreads (optional)** and flags patient-privacy problems.
-- **Final check:** tells you what's missing before you submit.
-- **Extras:** a signature tracker and a requirements card for your phone (image or text).
+- **After you write:** grammar and language check, patient-privacy flags, an overall review with advice, and a final check of what's still missing before you submit.
+- **Extras:** contents with progress tick boxes, how-to page, contacts, timetable, learning objectives, reflection and notes pages, attendance sheet, signature tracker, Log of Patients, and a requirements card for your phone.
+- **Print or digital:** for printing it adds binding margins, starts sections on right-hand pages, and has an ink-saver mode.
 
 ## What it does *not* do
 It won't write your cases or log patients for you. Those have to be your own work.
 
-## Sample pages
-| Cover | Divider | Example form | Phone card |
-|---|---|---|---|
-| ![](docs/screenshots/01-cover-blue.png) | ![](docs/screenshots/02-divider-blue.png) | ![](docs/screenshots/03-case-form.png) | ![](docs/screenshots/11-phone-card-blue.png) |
-| ![](docs/screenshots/08-cover-purple.png) | ![](docs/screenshots/09-divider-purple.png) | ![](docs/screenshots/10-form-purple.png) | ![](docs/screenshots/12-phone-card-purple.png) |
+## The styles
+Each style has its own cover, section pages, header and form look. Every style works with every colour.
+
+<details open><summary><b>Clean Minimal</b>: calm and simple</summary>
+
+![Clean Minimal](docs/screenshots/01-clean-minimal.png)
+</details>
+<details><summary><b>Swiss Grid</b>: organised and modern</summary>
+
+![Swiss Grid](docs/screenshots/02-swiss-grid.png)
+</details>
+<details><summary><b>Classic Academic</b>: formal and traditional</summary>
+
+![Classic Academic](docs/screenshots/03-classic-academic.png)
+</details>
+<details><summary><b>Editorial</b>: elegant, like a magazine</summary>
+
+![Editorial](docs/screenshots/04-editorial.png)
+</details>
+<details><summary><b>Soft & Cute</b>: friendly and light</summary>
+
+![Soft & Cute](docs/screenshots/05-soft-cute.png)
+</details>
+<details><summary><b>Japandi Calm</b>: quiet and natural</summary>
+
+![Japandi Calm](docs/screenshots/06-japandi-calm.png)
+</details>
+<details><summary><b>Bold Block</b>: strong and confident</summary>
+
+![Bold Block](docs/screenshots/07-bold-block.png)
+</details>
+<details><summary><b>Field Journal</b>: personal, like a notebook</summary>
+
+![Field Journal](docs/screenshots/08-field-journal.png)
+</details>
+
+## Colours
+Pick a colour type, then any colour by name or hex code. Or send a picture and the colours are matched from it.
+
+![Colour types](docs/screenshots/09-colour-types.png)
+
+## Headers, covers and section pages
+![Header shapes](docs/screenshots/10-headers.png)
+![Cover options](docs/screenshots/11-cover-options.png)
+![Section pages](docs/screenshots/12-section-pages.png)
+
+## Extra pages
+![Extra pages](docs/screenshots/13-extra-pages.png)
+![Log of Patients and phone card](docs/screenshots/14-log-and-phone-card.png)
 
 *All sample data and example forms are made up. No university's forms are included.*
 
 ## Install
-1. Download this folder (or the `.skill` file from Releases).
+1. Download the `.skill` file from [Releases](../../releases/latest) (or this whole folder).
 2. In Claude, add it as a skill (Settings → Capabilities / Skills → upload). The exact menu depends on your Claude app and plan.
-3. Start a chat: *"Build my logbook"*, then attach your official logbook if you have one.
+3. Start a chat: *"Build my logbook"*, then attach your official logbook and any design inspiration.
+
+## How it works
+1. **Share** your official logbook, inspiration and finished cases (all optional).
+2. **Confirm** in one go: requirements and how many of each form, how to treat the official forms, the design (quick: style, colour type, colour, cover), basics, print or digital, extras.
+3. **Get** your logbook as Word and/or PDF, plus the Log of Patients and phone card if you want them.
+4. **Come back** when you've filled it in for the language check, privacy flags, overall review and final completeness check.
 
 ## Your university's forms
 This skill doesn't include any university's forms. It rebuilds the forms from **your own** official logbook each time, for your personal use.
 
 ## Output
-Word (`.docx`, editable) and/or PDF. Fonts are limited to ones that look the same in Word (Windows/Mac) and Google Docs.
+Word (`.docx`, editable) and/or PDF, always A4 (portrait or landscape). Fonts are limited to ones that look the same in Word (Windows/Mac) and Google Docs.
 
 ## Folder
 ```
 SKILL.md                 instructions Claude follows
-scripts/                 builders (Node docx + Python)
-  build.js               cover, dividers, forms
-  forms.js               generic form builder (no university forms included)
+styles/                  one file per style + header shapes (README explains the format)
+scripts/
+  prepare.py             colours, pictures and style for each build
+  palette.py             colour types, hex codes, colours from a picture
+  art.py                 draws shapes, headers and icons
+  build.js               cover, contents, section pages, forms, page numbers
+  forms.js               generic form builder and extra pages (no university forms)
+  lib.js                 shared building blocks
   lop.js                 Log of Patients
   requirements_card.py   phone wallpaper card
   merge_pdf.py           keep official PDF pages untouched
-  themes.json, fonts.json
-assets/                  header strip + cover (regenerated per theme)
+  toc_pages.py           page numbers for the contents page
+  make_pdf.sh            runs everything
 docs/screenshots/        sample pages (fake data)
 ```
+
+## Feedback
+Found a bug or have an idea? Open an [issue](../../issues).
 
 ## Author
 Made by **Aseel Abu-Alnasr** ([@Aequorea2003](https://github.com/Aequorea2003)), a medical student who'd rather spend her time learning medicine than formatting logbooks.

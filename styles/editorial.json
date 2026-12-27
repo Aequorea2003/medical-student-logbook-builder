@@ -1,0 +1,168 @@
+{
+  "name": "Editorial",
+  "description": "Elegant, like a magazine. Large serif titles, generous margins, a big number on each divider.",
+  "defaults": {
+    "type": "mono",
+    "main": "emerald"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "body": "Georgia"
+  },
+  "paper": "white",
+  "header": "running",
+  "cover": {
+    "fullPhoto": true,
+    "photoBox": [
+      70,
+      90,
+      420,
+      400,
+      0
+    ],
+    "logoBox": [
+      70,
+      70,
+      300,
+      80
+    ],
+    "shapes": [
+      {
+        "rect": [
+          544,
+          0,
+          250,
+          1123
+        ],
+        "fill": "main"
+      }
+    ],
+    "text": [
+      {
+        "t": "{year}",
+        "x": 544,
+        "y": 80,
+        "w": 250,
+        "size": 15,
+        "italic": true,
+        "ls": 1,
+        "color": "onmain",
+        "align": "center",
+        "if": "year"
+      },
+      {
+        "t": "{kicker}",
+        "x": 70,
+        "y": 556,
+        "w": 460,
+        "size": 22,
+        "italic": true,
+        "color": "subtext"
+      },
+      {
+        "t": "The\n{title}",
+        "x": 64,
+        "y": 592,
+        "w": 470,
+        "size": 100,
+        "line": 0.98,
+        "color": "ink"
+      },
+      {
+        "t": "{name} · {id} · Group {group}",
+        "x": 70,
+        "y": 1010,
+        "w": 460,
+        "size": 16,
+        "color": "ink"
+      },
+      {
+        "t": "{uni}",
+        "x": 70,
+        "y": 1038,
+        "w": 460,
+        "size": 16,
+        "italic": true,
+        "color": "subtext"
+      }
+    ]
+  },
+  "divider": {
+    "number": "plain",
+    "decorBox": [
+      342,
+      380,
+      140,
+      140
+    ],
+    "shapes": [
+      {
+        "rect": [
+          342,
+          700,
+          70,
+          2
+        ],
+        "fill": "mid"
+      }
+    ],
+    "text": [
+      {
+        "t": "{num}",
+        "x": 40,
+        "y": 60,
+        "w": 500,
+        "size": 520,
+        "color": "faint"
+      },
+      {
+        "t": "{section}",
+        "x": 340,
+        "y": 556,
+        "w": 420,
+        "size": 54,
+        "stack": true,
+        "line": 1.02,
+        "color": "ink"
+      },
+      {
+        "t": "{subtitle}",
+        "x": 342,
+        "y": 722,
+        "w": 360,
+        "size": 18,
+        "italic": true,
+        "color": "subtext",
+        "if": "subtitle"
+      },
+      {
+        "t": "{need} to complete   {boxes}",
+        "x": 342,
+        "y": 790,
+        "w": 360,
+        "size": 16,
+        "italic": true,
+        "color": "subtext",
+        "boxColor": "mid",
+        "if": "need"
+      }
+    ]
+  },
+  "form": {
+    "titleAlign": "left",
+    "titleSize": 34,
+    "titleBold": false,
+    "subColor": "grey",
+    "subItalic": true,
+    "heading": "plain",
+    "headingBold": false,
+    "headingSize": 21,
+    "subheadItalic": true,
+    "info": "lines",
+    "lines": "single",
+    "check": "square",
+    "sig": "top",
+    "pageNumber": "right",
+    "pageItalic": true
+  }
+}

@@ -1,33 +1,75 @@
 {
+  "_help": "See SKILL.md for every option. Styles live in ../styles (one file each).",
   "studentName": "Student Name",
   "studentId": "0000000",
   "group": "A1",
-  "university": "Your University \u00b7 College of Medicine",
+  "university": "Your University · College of Medicine",
+  "year": "2026–2027",
   "coverKicker": "Internal Medicine",
   "coverTitle": "Logbook",
-  "theme": "blue",
-  "font": "Georgia",
-  "align": "center",
+  "style": "clean-minimal",
+  "colours": {
+    "type": "neutral",
+    "main": "teal"
+  },
+  "orientation": "portrait",
+  "fill": "hand",
   "output": "both",
-  "coverPhoto": "",
+  "cover": {
+    "photo": "",
+    "photoMode": "full",
+    "logos": [],
+    "icon": "stethoscope"
+  },
+  "dividers": {
+    "icon": "",
+    "tabs": false
+  },
+  "pageNumbers": {
+    "position": "center",
+    "format": "plain",
+    "dividers": false
+  },
+  "contents": "progress",
+  "print": {
+    "printed": false,
+    "binding": false,
+    "doubleSided": false,
+    "inkSaver": false
+  },
+  "backCover": false,
   "sections": [
+    {
+      "title": "How to Use",
+      "divider": false,
+      "items": [
+        {
+          "type": "howto"
+        },
+        {
+          "type": "contacts"
+        }
+      ]
+    },
     {
       "title": "Log of Patients",
       "items": [
         {
           "type": "blank"
         }
-      ]
+      ],
+      "subtitle": "30 patients, filled in as you go",
+      "need": 0
     },
     {
       "title": "Case Write-ups",
-      "subtitle": "Example section",
+      "subtitle": "Signed by your consultant",
       "items": [
         {
           "type": "form",
           "spec": {
             "title": "Case Write-up Form",
-            "subtitle": "Example form \u00b7 rebuilt from your own logbook",
+            "subtitle": "Example form, rebuilt from your own logbook",
             "info": [
               [
                 "Date",
@@ -47,7 +89,7 @@
               ],
               [
                 "Patient",
-                "Pt __ \u00b7 Gender: M / F \u00b7 Age: ___"
+                "Pt __ · Gender: M / F · Age: ___"
               ]
             ],
             "blocks": [
@@ -64,7 +106,7 @@
                 "subheading": "History of Present Illness"
               },
               {
-                "lines": 5
+                "lines": 3
               },
               {
                 "subheading": "Past History"
@@ -76,14 +118,14 @@
                 "heading": "Examination"
               },
               {
-                "lines": 4
+                "lines": 3
               },
               {
                 "heading": "Assessment and Plan",
                 "sub": "Working diagnosis, differentials and management"
               },
               {
-                "lines": 5
+                "lines": 3
               },
               {
                 "box": "Supervisor's name and signature",
@@ -92,17 +134,18 @@
             ]
           }
         }
-      ]
+      ],
+      "need": 4
     },
     {
       "title": "Procedures",
-      "subtitle": "Example section",
+      "subtitle": "Signed by a resident or nurse",
       "items": [
         {
           "type": "form",
           "spec": {
             "title": "Procedure Form",
-            "subtitle": "Example form \u00b7 rebuilt from your own logbook",
+            "subtitle": "Example form, rebuilt from your own logbook",
             "info": [
               [
                 "Date",
@@ -164,14 +207,15 @@
             ]
           }
         }
-      ]
+      ],
+      "need": 4
     },
     {
       "title": "Attendance",
       "items": [
         {
           "type": "attendance",
-          "start": "2026-01-04",
+          "start": "2027-01-03",
           "weeks": 5,
           "duties": [
             "Morning report",
@@ -183,8 +227,15 @@
       ]
     },
     {
+      "title": "Reflection",
+      "items": [
+        {
+          "type": "reflection"
+        }
+      ]
+    },
+    {
       "title": "Signature Tracker",
-      "divider": false,
       "items": [
         {
           "type": "tracker"

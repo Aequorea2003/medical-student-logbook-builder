@@ -1,0 +1,43 @@
+{
+  "name": "Classic Academic",
+  "description": "Formal and traditional. Serif font, centred titles, fine double rules, like a certificate.",
+  "defaults": { "type": "deep", "main": "burgundy" },
+  "fonts": { "heading": "Times New Roman", "body": "Times New Roman" },
+  "paper": "white",
+  "header": "double",
+  "cover": {
+    "fullPhoto": false, "photoBox": [222, 110, 350, 120, 4], "logoBox": [222, 110, 350, 110],
+    "shapes": [
+      { "rect": [38, 38, 718, 1047], "outline": "main", "width": 2 }, { "rect": [47, 47, 700, 1029], "outline": "accent", "width": 1 },
+      { "line": [[247, 318], [547, 318]], "color": "accent", "width": 1 }, { "line": [[247, 322], [547, 322]], "color": "accent", "width": 1 },
+      { "line": [[247, 478], [547, 478]], "color": "accent", "width": 1 }, { "line": [[247, 482], [547, 482]], "color": "accent", "width": 1 } ],
+    "text": [
+      { "t": "{uni1}", "x": 80, "y": 246, "w": 634, "size": 22, "ls": 1, "color": "main", "align": "center" },
+      { "t": "{uni2}", "x": 80, "y": 278, "w": 634, "size": 14, "caps": true, "ls": 2, "color": "grey", "align": "center" },
+      { "t": "{kicker} Rotation", "x": 80, "y": 352, "w": 634, "size": 20, "italic": true, "color": "grey", "align": "center" },
+      { "t": "Clinical {title}", "x": 80, "y": 384, "w": 634, "size": 50, "ls": 1, "color": "main", "align": "center" },
+      { "t": "Student", "x": 80, "y": 560, "w": 634, "size": 12, "caps": true, "ls": 3, "color": "accent", "align": "center" },
+      { "t": "{name}", "x": 80, "y": 578, "w": 634, "size": 19, "color": "ink", "align": "center" },
+      { "t": "University ID", "x": 80, "y": 620, "w": 634, "size": 12, "caps": true, "ls": 3, "color": "accent", "align": "center" },
+      { "t": "{id}", "x": 80, "y": 638, "w": 634, "size": 19, "color": "ink", "align": "center" },
+      { "t": "Group", "x": 80, "y": 680, "w": 634, "size": 12, "caps": true, "ls": 3, "color": "accent", "align": "center", "if": "group" },
+      { "t": "{group}", "x": 80, "y": 698, "w": 634, "size": 19, "color": "ink", "align": "center", "if": "group" },
+      { "t": "Academic Year {year}", "x": 80, "y": 1010, "w": 634, "size": 15, "italic": true, "color": "grey", "align": "center", "if": "year" }
+    ]
+  },
+  "divider": {
+    "number": "roman", "decorBox": [337, 230, 120, 120],
+    "shapes": [
+      { "rect": [38, 38, 718, 1047], "outline": "main", "width": 2 }, { "rect": [47, 47, 700, 1029], "outline": "accent", "width": 1 },
+      { "line": [[267, 553], [527, 553]], "color": "accent", "width": 1 }, { "line": [[267, 557], [527, 557]], "color": "accent", "width": 1 } ],
+    "text": [
+      { "t": "Section", "x": 80, "y": 400, "w": 634, "size": 15, "caps": true, "ls": 5, "color": "accent", "align": "center" },
+      { "t": "{num}", "x": 80, "y": 420, "w": 634, "size": 96, "color": "main", "align": "center" },
+      { "t": "{section}", "x": 80, "y": 575, "w": 634, "size": 38, "color": "main", "align": "center" },
+      { "t": "{subtitle}", "x": 120, "y": 630, "w": 554, "size": 17, "italic": true, "color": "grey", "align": "center", "if": "subtitle" },
+      { "t": "Required: {need}   {boxes}", "x": 80, "y": 670, "w": 634, "size": 16, "italic": true, "color": "grey", "boxColor": "accent", "align": "center", "if": "need" }
+    ]
+  },
+  "form": { "titleAlign": "center", "titleSize": 30, "titleBold": false, "subColor": "grey", "subItalic": true, "heading": "centerCaps", "headingSize": 18,
+            "info": "tint", "lines": "single", "check": "square", "sig": "double", "pageNumber": "center", "pageFormat": "dashes" }
+}

@@ -1,14 +1,15 @@
 // Generic form builders. This skill ships NO university forms.
 // Each student's official forms are rebuilt at run time from THEIR OWN logbook file, using form specs (see buildForm).
 const L = require('./lib');
-const { D, r, P, body, bar, sub, lines, table, info, gap, box, boxes2, rating, formTitle, cell, TW, C, allB } = L;
+const { D, r, P, body, bar, sub, lines, table, info, gap, box, boxes2, rating, formTitle, cell, TW, C, allB, col, CHECK } = L;
+const sc = (ws) => { const t = ws.reduce((a, b) => a + b, 0); return ws.map(x => Math.round(x * TW / t)); };
 const { Paragraph, Table, TableRow, TableCell, WidthType, TableLayoutType, VerticalAlign, AlignmentType, ShadingType, HeightRule, BorderStyle } = D;
 
-const studentClose = () => [gap(240), box('Action Plan (to be completed by the student)', ['', '', '', '', '']), gap(200), box('Assessor’s name, stamp and signature', ['', ''])];
+const studentClose = () => [gap(240), box('Action Plan (to be completed by the student)', ['', '', '', '']), gap(200), box('Assessor’s name, stamp and signature', ['', ''])];
 
 // ---------- checklist table: [ 'Group heading', ['Domain', ['step', 'step', '~sub-step']] ] ----------
 function checklist(rows) {
-  const w = [2100, 6938, 600];
+  const w = sc([2100, 6938, 600]);
   const tr = [new TableRow({ tableHeader: true, children: [cell('Domain', w[0], { bold: true, color: C.navy, fill: C.tint, size: 18 }), cell('Steps', w[1], { bold: true, color: C.navy, fill: C.tint, size: 18 }), cell('✓', w[2], { bold: true, color: C.navy, fill: C.tint, size: 18, align: AlignmentType.CENTER })] })];
   rows.forEach(row => {
     if (typeof row === 'string') { // group heading row
@@ -18,7 +19,7 @@ function checklist(rows) {
     }
     const [d, items] = row;
     const ps = items.map(i => new Paragraph({ numbering: i.startsWith('~') ? undefined : { reference: 'chk', level: 0 }, indent: i.startsWith('~') ? { left: 640 } : undefined, spacing: { after: 20, line: 240 }, children: [r(i.replace(/^~/, '– '), { size: 18 })] }));
-    tr.push(new TableRow({ cantSplit: true, children: [cell(d, w[0], { bold: true, color: C.navy, size: 18, v: VerticalAlign.TOP, fill: C.tint2 }), cell(ps, w[1], { v: VerticalAlign.TOP }), cell('', w[2])] }));
+    tr.push(new TableRow({ cantSplit: true, children: [cell(d, w[0], { bold: true, color: C.navy, size: 18, v: VerticalAlign.TOP, fill: C.tint2 }), cell(ps, w[1], { v: VerticalAlign.TOP }), cell('', w[2], { glyph: CHECK, align: AlignmentType.CENTER })] }));
   });
   return new Table({ width: { size: TW, type: WidthType.DXA }, columnWidths: w, rows: tr, layout: TableLayoutType.FIXED });
 }
@@ -26,14 +27,14 @@ function checklist(rows) {
 
 // ---------- numbered steps with Done / Partially / Not done: [ ['1', 'text' | ['line', '- bullet']], ['I', 'Group', true] ] ----------
 function steps(rows) {
-  const w = [700, 6538, 800, 800, 800];
+  const w = sc([700, 6538, 800, 800, 800]);
   const hdr = new TableRow({ tableHeader: true, children: ['No.', 'Steps', 'Done', 'Partially done', 'Not done'].map((h, i) => cell(h, w[i], { bold: true, color: C.navy, fill: C.tint, size: 17, align: i === 1 ? undefined : AlignmentType.CENTER })) });
   const tr = [hdr];
   rows.forEach(([n, content, grp]) => {
     const kids = (Array.isArray(content) ? content : [content]).map((t, k) => new Paragraph({ spacing: { after: 20, line: 240 },
       numbering: t.startsWith('-') ? { reference: 'chk', level: 0 } : undefined, children: [r(t.replace(/^- ?/, ''), { size: 18, bold: grp && k === 0, color: grp && k === 0 ? C.navy : undefined })] }));
     tr.push(new TableRow({ cantSplit: true, children: [cell(n, w[0], { align: AlignmentType.CENTER, bold: grp, color: C.navy, size: 18, fill: grp ? C.tint2 : undefined }), cell(kids, w[1], { v: VerticalAlign.TOP, fill: grp ? C.tint2 : undefined }),
-      cell('', w[2], { fill: grp ? C.tint2 : undefined }), cell('', w[3], { fill: grp ? C.tint2 : undefined }), cell('', w[4], { fill: grp ? C.tint2 : undefined })] }));
+      ...[2, 3, 4].map(k => cell('', w[k], { fill: grp ? C.tint2 : undefined, glyph: grp ? undefined : CHECK, align: AlignmentType.CENTER }))] }));
   });
   return new Table({ width: { size: TW, type: WidthType.DXA }, columnWidths: w, rows: tr, layout: TableLayoutType.FIXED });
 }
@@ -68,12 +69,12 @@ function attendance(opts = {}) {
   const days = opts.days || ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
   const nW = opts.weeks || 5, base = opts.start ? new Date(opts.start + 'T00:00:00') : null;
   const fmt = (d) => { if (!base) return ''; const dt = new Date(base); dt.setDate(base.getDate() + d); return `${dt.getDate()}/${dt.getMonth() + 1}`; };
-  const tot = 15398, fixed = [1300, 900], comment = 2600;
+  const tot = L.PAGE.height > L.PAGE.width ? 16838 - 1440 : L.PAGE.width - 1440, fixed = [1300, 900], comment = 2600;
   const each = Math.floor((tot - fixed[0] - fixed[1] - comment) / duties.length);
   const w = [...fixed, ...duties.map(() => each), tot - fixed[0] - fixed[1] - comment - each * duties.length + comment];
-  const hc = (t, i) => new TableCell({ width: { size: w[i], type: WidthType.DXA }, borders: allB('7F93A8'), shading: { type: ShadingType.CLEAR, fill: C.tint, color: 'auto' }, verticalAlign: VerticalAlign.CENTER,
+  const hc = (t, i) => new TableCell({ width: { size: w[i], type: WidthType.DXA }, borders: allB(col('line')), shading: { type: ShadingType.CLEAR, fill: C.tint, color: 'auto' }, verticalAlign: VerticalAlign.CENTER,
     margins: { top: 40, bottom: 40, left: 40, right: 40 }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [r(t, { bold: true, color: C.navy, size: 17 })] })] });
-  const bc = (i, kids, o = {}) => new TableCell({ width: { size: w[i], type: WidthType.DXA }, borders: allB('7F93A8'), verticalAlign: VerticalAlign.CENTER, margins: { top: 10, bottom: 10, left: 60, right: 40 },
+  const bc = (i, kids, o = {}) => new TableCell({ width: { size: w[i], type: WidthType.DXA }, borders: allB(col('line')), verticalAlign: VerticalAlign.CENTER, margins: { top: 10, bottom: 10, left: 60, right: 40 },
     shading: o.fill ? { type: ShadingType.CLEAR, fill: o.fill, color: 'auto' } : undefined, rowSpan: o.rowSpan, children: [new Paragraph({ children: kids || [] })] });
   const rows = [new TableRow({ tableHeader: true, children: ['Day', 'Date', ...duties, 'Comment'].map((t, i) => hc(t, i)) })];
   for (let wk = 0; wk < nW; wk++) {
@@ -86,7 +87,7 @@ function attendance(opts = {}) {
     });
   }
   return { el: [
-    new Paragraph({ alignment: L.ALIGN === 'left' ? AlignmentType.LEFT : AlignmentType.CENTER, spacing: { after: 200 }, children: [r(opts.title || 'Weekly Attendance Sheet', { color: C.navy, size: 32 })] }),
+    new Paragraph({ alignment: L.ALIGN === 'left' ? AlignmentType.LEFT : AlignmentType.CENTER, spacing: { after: 200 }, children: [r(opts.title || 'Weekly Attendance Sheet', { color: C.navy, size: L.hp(L.S.titleSize || 28), bold: !!L.S.titleBold, fontRole: 'heading' })] }),
     new Table({ width: { size: tot, type: WidthType.DXA }, columnWidths: w, rows, layout: TableLayoutType.FIXED })] };
 }
 
@@ -95,8 +96,30 @@ function tracker(items) {
   const w = [600, 3838, 2000, 1500, 1700];
   return [
     ...formTitle('Signature Tracker', 'Tick each form once it is signed'),
-    table(w, ['No.', 'Form', 'Signed by', 'Date', 'Done ✓'], (items || []).map((it, i) => [String(i + 1), it.form, it.who || '', '', '']), { rowH: 420 }),
+    table(w, ['No.', 'Form', 'Signed by', 'Date', 'Done ✓'], (items || []).map((it, i) => [String(i + 1), it.form, it.who || '', '', '']), { rowH: 420, checks: [4] }),
   ];
 }
 
-module.exports = { buildForm, checklist, steps, attendance, tracker, studentClose };
+// ---------- optional extra pages (item types in config "items") ----------
+const EXTRAS = {
+  contacts: (it) => [...formTitle(it.title || 'Contacts and Key Information'),
+    info((it.fields || ['Supervisor', 'Ward / Unit', 'Hospital', 'Block dates', 'Phone', 'Email']).map(x => [x, ''])), gap(240),
+    ...bar('Team'), table([3, 3, 3], ['Name', 'Role', 'Contact'], Array.from({ length: it.rows || 6 }, () => ['', '', '']), { rowH: 520 })],
+  timetable: (it) => {
+    const days = it.days || ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
+    const weeks = it.weeks || L.CONF.weeks || 5;
+    return [...formTitle(it.title || 'Rotation Timetable'), table([1.2, ...days.map(() => 2)], ['', ...days], Array.from({ length: weeks }, (_, i) => ['Week ' + (i + 1), ...days.map(() => '')]), { rowH: 1100, firstBold: true, firstFill: true })];
+  },
+  objectives: (it) => [...formTitle(it.title || 'Learning Objectives', it.subtitle),
+    table([0.6, 8, 1.2], ['No.', 'Objective', 'Done'], (it.items || Array.from({ length: 12 }, () => '')).map((x, i) => [String(i + 1), x, '']), { rowH: 520, checks: [2], align: [AlignmentType.CENTER] })],
+  reflection: (it) => [...formTitle(it.title || 'Reflection', it.subtitle), info([['Date', ''], ['Setting', '']]), gap(120),
+    ...(it.prompts || ['What happened?', 'What did I learn?', 'What will I do differently next time?']).flatMap(q => [...bar(q), ...lines(it.lines || 5)])],
+  notes: (it) => [...formTitle(it.title || 'Notes'), ...lines(it.lines || (L.HAND ? 26 : 34))],
+  howto: (it) => [...formTitle(it.title || 'How to Use This Logbook'), ...L.bls(it.items || [
+    'Fill in one section at a time and ask for each signature on the same day.',
+    'Keep patients anonymous: write Pt F or Pt M, never names or ID numbers.',
+    'Tick the boxes on each section page as you finish forms, so you always know what is left.',
+    'Check the requirements card before your last week.'])],
+};
+
+module.exports = { buildForm, checklist, steps, attendance, tracker, studentClose, EXTRAS };

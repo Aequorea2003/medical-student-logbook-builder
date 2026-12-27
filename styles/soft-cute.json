@@ -1,0 +1,277 @@
+{
+  "name": "Soft & Cute",
+  "description": "Friendly and light. Rounded shapes, soft colours and small simple doodles.",
+  "defaults": {
+    "type": "pastel",
+    "main": "pink"
+  },
+  "fonts": {
+    "heading": "Trebuchet MS",
+    "body": "Trebuchet MS"
+  },
+  "paper": "white",
+  "header": "wave",
+  "cover": {
+    "fullPhoto": false,
+    "photoBox": [
+      222,
+      520,
+      350,
+      170,
+      24
+    ],
+    "logoBox": [
+      247,
+      230,
+      300,
+      110
+    ],
+    "icon": "stethoscope",
+    "shapes": [
+      {
+        "blob": [
+          100,
+          80,
+          220,
+          190
+        ],
+        "seed": 3,
+        "fill": "set0"
+      },
+      {
+        "blob": [
+          740,
+          240,
+          130,
+          120
+        ],
+        "seed": 7,
+        "fill": "set1"
+      },
+      {
+        "blob": [
+          700,
+          1060,
+          240,
+          200
+        ],
+        "seed": 11,
+        "fill": "set2"
+      },
+      {
+        "icon": "{icon}",
+        "box": [
+          337,
+          540,
+          120
+        ],
+        "color": "mid",
+        "if": "nophoto"
+      },
+      {
+        "rect": [
+          197,
+          720,
+          400,
+          130
+        ],
+        "fill": "white",
+        "outline": "set4",
+        "width": 2,
+        "radius": 24
+      }
+    ],
+    "text": [
+      {
+        "t": "{kicker}",
+        "x": 60,
+        "y": 398,
+        "w": 674,
+        "size": 18,
+        "ls": 1,
+        "color": "subtext",
+        "align": "center"
+      },
+      {
+        "t": "my {title}",
+        "x": 60,
+        "y": 424,
+        "w": 674,
+        "size": 70,
+        "bold": true,
+        "lower": true,
+        "color": "ink",
+        "align": "center"
+      },
+      {
+        "t": "Name",
+        "x": 225,
+        "y": 742,
+        "w": 150,
+        "size": 17,
+        "color": "subtext"
+      },
+      {
+        "t": "{name}",
+        "x": 330,
+        "y": 742,
+        "w": 240,
+        "size": 17,
+        "color": "ink",
+        "align": "right"
+      },
+      {
+        "t": "ID",
+        "x": 225,
+        "y": 772,
+        "w": 150,
+        "size": 17,
+        "color": "subtext"
+      },
+      {
+        "t": "{id}",
+        "x": 330,
+        "y": 772,
+        "w": 240,
+        "size": 17,
+        "color": "ink",
+        "align": "right"
+      },
+      {
+        "t": "Group",
+        "x": 225,
+        "y": 802,
+        "w": 150,
+        "size": 17,
+        "color": "subtext",
+        "if": "group"
+      },
+      {
+        "t": "{group}",
+        "x": 330,
+        "y": 802,
+        "w": 240,
+        "size": 17,
+        "color": "ink",
+        "align": "right",
+        "if": "group"
+      },
+      {
+        "t": "{uni}",
+        "x": 60,
+        "y": 1058,
+        "w": 674,
+        "size": 14,
+        "color": "subtext",
+        "align": "center"
+      }
+    ]
+  },
+  "divider": {
+    "number": "plain",
+    "decorBox": [
+      347,
+      190,
+      100,
+      100
+    ],
+    "shapes": [
+      {
+        "blob": [
+          100,
+          80,
+          220,
+          190
+        ],
+        "seed": 3,
+        "fill": "set0"
+      },
+      {
+        "blob": [
+          700,
+          1060,
+          240,
+          200
+        ],
+        "seed": 11,
+        "fill": "set2"
+      },
+      {
+        "blob": [
+          397,
+          430,
+          110,
+          100
+        ],
+        "seed": 5,
+        "fill": "set4"
+      },
+      {
+        "hearts": [
+          397,
+          640,
+          30,
+          10
+        ],
+        "color": "mid",
+        "if": "need"
+      }
+    ],
+    "text": [
+      {
+        "t": "{num}",
+        "x": 287,
+        "y": 362,
+        "w": 220,
+        "size": 110,
+        "bold": true,
+        "color": "white",
+        "align": "center"
+      },
+      {
+        "t": "{section}",
+        "x": 60,
+        "y": 568,
+        "w": 674,
+        "size": 40,
+        "bold": true,
+        "color": "ink",
+        "align": "center"
+      },
+      {
+        "t": "{need} needed · colour a heart for each one",
+        "x": 60,
+        "y": 690,
+        "w": 674,
+        "size": 15,
+        "color": "subtext",
+        "align": "center",
+        "if": "need"
+      },
+      {
+        "t": "{subtitle}",
+        "x": 120,
+        "y": 720,
+        "w": 554,
+        "size": 15,
+        "color": "subtext",
+        "align": "center",
+        "if": "subtitle"
+      }
+    ]
+  },
+  "form": {
+    "titleAlign": "center",
+    "titleSize": 28,
+    "titleBold": true,
+    "subColor": "subtext",
+    "heading": "pill",
+    "headingSize": 16,
+    "info": "tint",
+    "lines": "dashed",
+    "check": "circle",
+    "sig": "box",
+    "pageNumber": "center"
+  },
+  "softShapes": true
+}

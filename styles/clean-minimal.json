@@ -1,0 +1,35 @@
+{
+  "name": "Clean Minimal",
+  "description": "Calm and simple. Lots of white space, one accent colour, thin lines.",
+  "defaults": { "type": "neutral", "main": "teal" },
+  "fonts": { "heading": "Arial", "body": "Arial" },
+  "paper": "white",
+  "header": "none",
+  "cover": {
+    "fullPhoto": true, "photoBox": [197, 110, 400, 250, 6], "logoBox": [197, 130, 400, 110],
+    "shapes": [ { "rect": [374, 520, 46, 3], "fill": "main" } ],
+    "text": [
+      { "t": "{kicker}", "x": 60, "y": 392, "w": 674, "size": 16, "caps": true, "ls": 3, "color": "grey", "align": "center" },
+      { "t": "{title}", "x": 60, "y": 418, "w": 674, "size": 76, "color": "ink", "align": "center" },
+      { "t": "Student", "x": 60, "y": 700, "w": 674, "size": 11, "caps": true, "ls": 2, "color": "grey2", "align": "center" },
+      { "t": "{name}", "x": 60, "y": 716, "w": 674, "size": 17, "color": "ink", "align": "center" },
+      { "t": "University ID", "x": 60, "y": 754, "w": 674, "size": 11, "caps": true, "ls": 2, "color": "grey2", "align": "center" },
+      { "t": "{id}", "x": 60, "y": 770, "w": 674, "size": 17, "color": "ink", "align": "center" },
+      { "t": "Group", "x": 60, "y": 808, "w": 674, "size": 11, "caps": true, "ls": 2, "color": "grey2", "align": "center", "if": "group" },
+      { "t": "{group}", "x": 60, "y": 824, "w": 674, "size": 17, "color": "ink", "align": "center", "if": "group" },
+      { "t": "{uni} · {year}", "x": 60, "y": 1052, "w": 674, "size": 13, "color": "grey2", "align": "center" }
+    ]
+  },
+  "divider": {
+    "number": "digits", "decorBox": [337, 250, 120, 120],
+    "shapes": [ { "rect": [374, 612, 46, 3], "fill": "main" } ],
+    "text": [
+      { "t": "{num}", "x": 60, "y": 395, "w": 674, "size": 110, "color": "lightgrey", "align": "center" },
+      { "t": "{section}", "x": 60, "y": 545, "w": 674, "size": 34, "color": "ink", "align": "center" },
+      { "t": "{subtitle}", "x": 120, "y": 640, "w": 554, "size": 15, "color": "grey", "align": "center", "if": "subtitle" },
+      { "t": "Needed: {need}   {boxes}", "x": 60, "y": 680, "w": 674, "size": 15, "color": "grey", "boxColor": "main", "align": "center", "if": "need" }
+    ]
+  },
+  "form": { "titleAlign": "center", "titleSize": 28, "titleBold": false, "subColor": "main", "heading": "plain", "headingSize": 17,
+            "info": "lines", "lines": "single", "check": "square", "sig": "box", "pageNumber": "center" }
+}
