@@ -125,7 +125,36 @@ def icon(cv, name, x, y, s, color, width=None):
         cv.rect(x + .38 * s, y + .12 * s, .24 * s, .76 * s, outline=color, width=w, radius=.04 * s)
         cv.rect(x + .12 * s, y + .38 * s, .76 * s, .24 * s, outline=color, width=w, radius=.04 * s)
         cv.rect(x + .38 * s + w, y + .38 * s + w, .24 * s - 2 * w, .24 * s - 2 * w, fill=cv_bg(cv))
-ICONS = ['stethoscope', 'heart', 'brain', 'ecg', 'pill', 'cross']
+    elif name == 'lungs':
+        cv.line(P([(.5, .08), (.5, .42)]), color, w)
+        cv.line(P([(.5, .42), (.38, .5)]), color, w); cv.line(P([(.5, .42), (.62, .5)]), color, w)
+        cv.line(cv.bezier(*P([(.42, .3), (.2, .28), (.08, .6), (.1, .85), (.12, .95), (.4, .92), (.44, .78), (.46, .62), (.45, .45), (.42, .3)]), n=30), color, w)
+        cv.line(cv.bezier(*P([(.58, .3), (.8, .28), (.92, .6), (.9, .85), (.88, .95), (.6, .92), (.56, .78), (.54, .62), (.55, .45), (.58, .3)]), n=30), color, w)
+    elif name == 'scalpel':
+        cv.line(P([(.12, .88), (.55, .45)]), color, w * 1.6)
+        cv.line(cv.bezier(*P([(.55, .45), (.7, .2), (.86, .1), (.92, .12), (.9, .22), (.78, .38), (.55, .45)]), n=30), color, w)
+    elif name == 'bone':
+        for a, b in [(.22, .22), (.12, .32), (.78, .68), (.68, .78)]: cv.ellipse(x + (a - .1) * s, y + (b - .1) * s, .2 * s, .2 * s, outline=color, width=w)
+        cv.line(P([(.26, .34), (.66, .74)]), color, w); cv.line(P([(.34, .26), (.74, .66)]), color, w)
+    elif name == 'eye':
+        cv.line(cv.bezier(*P([(.05, .5), (.3, .15), (.7, .15), (.95, .5)]), n=30), color, w)
+        cv.line(cv.bezier(*P([(.05, .5), (.3, .85), (.7, .85), (.95, .5)]), n=30), color, w)
+        cv.ellipse(x + .37 * s, y + .37 * s, .26 * s, .26 * s, outline=color, width=w); cv.ellipse(x + .46 * s, y + .46 * s, .08 * s, .08 * s, fill=color)
+    elif name == 'bottle':
+        cv.rect(x + .32 * s, y + .35 * s, .36 * s, .55 * s, outline=color, width=w, radius=.08 * s)
+        cv.rect(x + .38 * s, y + .25 * s, .24 * s, .1 * s, outline=color, width=w, radius=.02 * s)
+        cv.line(cv.bezier(*P([(.42, .25), (.42, .08), (.58, .08), (.58, .25)]), n=20), color, w)
+        for k in (.5, .62, .74): cv.line(P([(.32, k), (.44, k)]), color, w * .7)
+    elif name == 'kidney':
+        cv.line(cv.bezier(*P([(.42, .1), (.6, .05), (.78, .12), (.74, .3), (.71, .4), (.56, .42), (.56, .5), (.56, .58), (.71, .6), (.74, .7),
+                               (.78, .88), (.6, .95), (.42, .9), (.18, .84), (.1, .66), (.1, .5), (.1, .32), (.2, .14), (.42, .1)]), n=24), color, w)
+        cv.line(cv.bezier(*P([(.56, .5), (.72, .5), (.82, .62), (.86, .92)]), n=20), color, w)
+ICONS = ['stethoscope', 'heart', 'brain', 'ecg', 'pill', 'cross', 'lungs', 'scalpel', 'bone', 'eye', 'bottle', 'kidney']
+# suggested icon per rotation (Claude picks one only if the student wants rotation pictures)
+ROTATION_ICONS = {'internal medicine': 'stethoscope', 'family medicine': 'stethoscope', 'cardiology': 'heart', 'neurology': 'brain',
+  'psychiatry': 'brain', 'emergency': 'ecg', 'pulmonology': 'lungs', 'respiratory': 'lungs', 'surgery': 'scalpel',
+  'orthopedics': 'bone', 'orthopaedics': 'bone', 'ophthalmology': 'eye', 'pediatrics': 'bottle', 'paediatrics': 'bottle',
+  'obstetrics': 'bottle', 'nephrology': 'kidney', 'urology': 'kidney', 'pharmacology': 'pill', 'critical care': 'ecg'}
 def cv_bg(cv): return '%02X%02X%02X' % cv.im.getpixel((1, 1))[:3]
 
 def tab(cv, idx, total, color, text_color='FFFFFF', label=''):

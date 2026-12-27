@@ -1,7 +1,7 @@
 // Generic form builders. This skill ships NO university forms.
 // Each student's official forms are rebuilt at run time from THEIR OWN logbook file, using form specs (see buildForm).
 const L = require('./lib');
-const { D, r, P, body, bar, sub, lines, table, info, gap, box, boxes2, rating, formTitle, cell, TW, C, allB, col, CHECK } = L;
+const { D, r, P, body, bar, sub, lines, table, info, gap, box, boxes2, rating, formTitle, cell, TW, C, allB, col, CHECK, tick } = L;
 const sc = (ws) => { const t = ws.reduce((a, b) => a + b, 0); return ws.map(x => Math.round(x * TW / t)); };
 const { Paragraph, Table, TableRow, TableCell, WidthType, TableLayoutType, VerticalAlign, AlignmentType, ShadingType, HeightRule, BorderStyle } = D;
 
@@ -27,7 +27,7 @@ function checklist(rows) {
 
 // ---------- numbered steps with Done / Partially / Not done: [ ['1', 'text' | ['line', '- bullet']], ['I', 'Group', true] ] ----------
 function steps(rows) {
-  const w = sc([700, 6538, 800, 800, 800]);
+  const w = sc([650, 6100, 960, 960, 960]);
   const hdr = new TableRow({ tableHeader: true, children: ['No.', 'Steps', 'Done', 'Partially done', 'Not done'].map((h, i) => cell(h, w[i], { bold: true, color: C.navy, fill: C.tint, size: 17, align: i === 1 ? undefined : AlignmentType.CENTER })) });
   const tr = [hdr];
   rows.forEach(([n, content, grp]) => {

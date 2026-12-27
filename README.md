@@ -14,7 +14,9 @@ A Claude skill that builds your clinical rotation logbook before your block star
 - **Types up handwriting** from photos.
 - **After you write:** grammar and language check, patient-privacy flags, an overall review with advice, and a final check of what's still missing before you submit.
 - **Extras:** contents with progress tick boxes, how-to page, contacts, timetable, learning objectives, reflection and notes pages, attendance sheet, signature tracker, and a requirements card for your phone.
-- **Print or digital:** for printing it adds binding margins, starts sections on right-hand pages, and has an ink-saver mode.
+- **Print or digital:** digital logbooks get typing boxes that grow as you type and tick boxes you can click, instead of writing lines. For printing it adds writing lines, binding margins, sections on right-hand pages, and an ink-saver mode.
+- **Pictures for your rotation:** a small drawing that fits your block (a heart for Cardiology, a brain for Neurology...) on the cover and section pages, if you want one.
+- **Never skips a question:** it asks about your rotation, requirements, forms, design and extras one round at a time, then shows a checklist of your answers before it builds.
 
 ## What it does *not* do
 It won't write your cases or log patients for you. Those have to be your own work.

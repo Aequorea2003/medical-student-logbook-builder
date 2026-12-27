@@ -21,7 +21,9 @@ const PAGE = LAND ? { width: 16838, height: 11906 } : { width: 11906, height: 16
 const GUTTER = PRINT.printed && PRINT.binding ? 567 : 0;          // extra inner margin for a ring binder or spiral
 const MARGIN = { top: 1134, bottom: 1134, left: 1134 + GUTTER, right: 1134 };
 const TW = PAGE.width - MARGIN.left - MARGIN.right;                 // text width in twips
-const HAND = (CONF.fill || 'hand') !== 'computer';                  // filled by hand = taller writing lines
+// "fill": "hand" (writing lines, for printed logbooks) or "computer" (typing boxes that grow, clickable tick boxes).
+// Default: computer for digital logbooks, hand for printed ones.
+const HAND = (CONF.fill || ((CONF.print || {}).printed ? 'hand' : 'computer')) === 'hand';
 const C = { navy: col('head'), blue: col('subtext'), sky: col('mid'), tint: col('soft'), tint2: col('wash'), tint3: col('soft'), line: col('line'), grey: '808080', text: '262626' };
 const ALIGN = S.titleAlign === 'left' ? 'left' : 'center';
 const AL = ALIGN === 'left' ? AlignmentType.LEFT : AlignmentType.CENTER;
@@ -73,7 +75,20 @@ const lineColor = S.lines === 'thick' ? '111111' : col(S.lineColor || 'B8B8B8');
 const leaderLine = (width, before, label) => new Paragraph({ tabStops: [{ type: D.TabStopType.RIGHT, position: width, leader: LEAD }], spacing: { before, after: 0 },
   children: [...(label ? [r(label, { size: 19, color: C.grey })] : []), r('\t', { color: lineColor, bold: S.lines === 'thick', size: 20 })] });
 const writeLine = (h = HAND ? 205 : 130, w = TW) => leaderLine(w, h);
-const lines = (n = 2) => Array.from({ length: n }, () => writeLine());
+// typing box for digital logbooks: one bordered cell; click inside and type, it grows as the text grows
+const BOX_B = S.lines === 'thick' ? ['111111', 12, BorderStyle.SINGLE] : S.lines === 'dotted' ? [col('mid'), 6, BorderStyle.DOTTED] : S.lines === 'dashed' ? [col('mid'), 6, BorderStyle.DASHED] : [col(S.lineColor || 'line'), 6, BorderStyle.SINGLE];
+function typeBox(n = 2, w = TW) {
+  const b = { style: BOX_B[2], size: BOX_B[1], color: BOX_B[0] };
+  return new Table({ width: { size: w, type: WidthType.DXA }, columnWidths: [w], layout: TableLayoutType.FIXED,
+    rows: [new TableRow({ height: { value: Math.max(1, n) * 290 + 60, rule: HeightRule.ATLEAST }, children: [new TableCell({ width: { size: w, type: WidthType.DXA },
+      borders: { top: b, bottom: b, left: b, right: b }, shading: { type: ShadingType.CLEAR, fill: T.paper !== 'FFFFFF' ? 'FFFFFF' : (S.boxFill ? col(S.boxFill) : 'FFFFFF'), color: 'auto' },
+      margins: { top: 80, bottom: 80, left: 120, right: 120 }, verticalAlign: VerticalAlign.TOP, children: [new Paragraph({ children: [] })] })] })] });
+}
+const thin = () => new Paragraph({ spacing: { before: 0, after: 0, line: 60, lineRule: D.LineRuleType.EXACT }, children: [r('', { size: 2 })] });
+const lines = (n = 2) => (HAND ? Array.from({ length: n }, () => writeLine()) : [thin(), typeBox(n), thin()]);
+// tick box: a real clickable check box in Word when typed, a printed symbol when filled by hand
+const tick = () => (HAND ? r(CHECK, { color: col('subtext'), size: 22 })
+  : new D.CheckBox(S.check === 'circle' ? { checkedState: { value: '25C9', font: 'Segoe UI Symbol' }, uncheckedState: { value: '25CB', font: 'Segoe UI Symbol' } } : {}));
 
 // ---------- form title ----------
 const formTitle = (title, subtitle) => [
@@ -95,7 +110,7 @@ const TBL0 = {   // table look per info style
 function cell(content, w, o = {}) {
   let kids;
   const ro = { bold: o.bold, color: o.color, size: o.size || 19, fontRole: o.fontRole };
-  if (content === undefined || content === null || content === '') kids = [new Paragraph({ alignment: o.align, children: o.glyph ? [r(o.glyph, { color: col('subtext'), size: 22 })] : [] })];
+  if (content === undefined || content === null || content === '') kids = [new Paragraph({ alignment: o.align, children: o.glyph ? [tick()] : [] })];
   else if (typeof content === 'string') kids = [new Paragraph({ spacing: { after: 0, line: 252 }, alignment: o.align, children: rich(content, ro) })];
   else if (Array.isArray(content)) kids = content.map(x => typeof x === 'string' ? new Paragraph({ spacing: { after: 20, line: 252 }, alignment: o.align, children: rich(x, ro) }) : x);
   else kids = [content];
@@ -143,7 +158,8 @@ function info(pairs) {
 // boxed field (assessor signature etc.)
 function box(title, lineLabels, w = TW, minH) {
   const kids = [new Paragraph({ spacing: { after: 80 }, children: [r(title, { bold: true, color: col('head'), size: 20 })] })];
-  lineLabels.forEach(l => kids.push(leaderLine(w - 400, HAND ? 205 : 130, l)));
+  if (HAND) lineLabels.forEach(l => kids.push(leaderLine(w - 400, 205, l)));
+  else { lineLabels.filter(Boolean).forEach(l => kids.push(new Paragraph({ spacing: { before: 120 }, children: [r(l, { size: 19, color: C.grey })] }))); kids.push(new Paragraph({ spacing: { before: Math.max(1, lineLabels.length) * 320 }, children: [] })); }
   const sig = S.sig || 'box';
   const borders = sig === 'double' ? allB(col('accent'), 6, BorderStyle.DOUBLE) : sig === 'top' ? { top: bdr(col('ink'), 16), left: NOB, right: NOB, bottom: NOB }
     : sig === 'thick' ? allB('111111', 24) : allB(col('mid'), 8);
@@ -160,7 +176,7 @@ function boxes2(a, b) {
     if (spec.note) kids.push(new Paragraph({ spacing: { after: 80 }, children: [r(spec.note, { italics: true, color: C.grey, size: 17 })] }));
     (spec.parts || [{ label: '', n: spec.n || 6 }]).forEach(p => {
       if (p.label) kids.push(new Paragraph({ spacing: { before: 120, after: 0 }, children: [r(p.label, { bold: true, size: 19, color: col('subtext') })] }));
-      for (let i = 0; i < p.n; i++) kids.push(leaderLine(w - 340, 170));
+      if (HAND) for (let i = 0; i < p.n; i++) kids.push(leaderLine(w - 340, 170)); else kids.push(new Paragraph({ spacing: { before: p.n * 300 }, children: [] }));
     });
     return new TableCell({ width: { size: w, type: WidthType.DXA }, borders: allB(col('mid'), 8), margins: { top: 120, bottom: 160, left: 160, right: 160 }, verticalAlign: VerticalAlign.TOP, children: kids });
   };
@@ -172,5 +188,5 @@ function rating(items, scale) {
   return table(w, ['', ...scale], items.map(i => [i, ...scale.map(() => '')]), { rowH: 340, headAlign: AlignmentType.CENTER, checks: scale.map((_, k) => k + 1) });
 }
 
-module.exports = { onFill, T, K, S, CONF, FONTS, PRINT, PAGE, MARGIN, TW, HAND, ALIGN, AL, CHECK, col, hp, caps, rich, D, C, r, P, body, brk, lb, bl, bls,
+module.exports = { typeBox, tick, onFill, T, K, S, CONF, FONTS, PRINT, PAGE, MARGIN, TW, HAND, ALIGN, AL, CHECK, col, hp, caps, rich, D, C, r, P, body, brk, lb, bl, bls,
   bar, sub, lines, writeLine, formTitle, cell, table, info, gap, box, boxes2, rating, allB, bdr, NOB };

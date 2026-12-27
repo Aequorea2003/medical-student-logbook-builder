@@ -137,6 +137,12 @@ def main(cfg_path):
     W, H = (REF_H, REF_W) if land else (REF_W, REF_H)
     sx, sy = W / REF_W, H / REF_H
     f = fields(cfg); f['icon'] = (cfg.get('cover') or {}).get('icon', st['cover'].get('icon'))
+    import art as ART
+    def auto_icon(v):
+        if v != 'auto': return v
+        k = (cfg.get('coverKicker') or '').lower()
+        return next((ic for name, ic in ART.ROTATION_ICONS.items() if name in k), 'stethoscope')
+    f['icon'] = auto_icon(f['icon'])
     assets = {}
 
     # paper (page background for every page, if the style uses paper)
@@ -159,6 +165,10 @@ def main(cfg_path):
     flags = {'photo': bool(photo), 'nophoto': not photo, 'group': bool(f['group']), 'year': bool(f['year']), 'logos': bool(cc.get('logos'))}
     if photo and mode == 'full': cv.photo(photo, 0, 0, W, H, veil=pal['ink'], alpha=.5)
     shapes(cv, st['cover'].get('shapes', []), col, flags, f, sx, sy)
+    has_icon_shape = any(sh.get('icon') == '{icon}' for sh in st['cover'].get('shapes', []))
+    if f.get('icon') and not has_icon_shape and st['cover'].get('iconBox') and not photo and not cc.get('logos'):
+        x, y, size = st['cover']['iconBox'][:3]
+        icon(cv, f['icon'], x * sx, y * sy, size, col(st['cover']['iconBox'][3] if len(st['cover']['iconBox']) > 3 else 'main'))
     if photo and mode == 'framed':
         x, y, w, h, *r = st['cover']['photoBox']; cv.photo(photo, x * sx, y * sy, w * sx, h * sy, radius=(r or [0])[0])
     assets['cover'] = cv.save(os.path.join(out, 'cover.png'))
@@ -187,10 +197,10 @@ def main(cfg_path):
         if st.get('paperDots') and not ink_saver and 'bg' not in st['divider']: cv.dots(st['paperDots']['gap'], col(st['paperDots']['color']))
         shapes(cv, st['divider'].get('shapes', []), col, flags, f, sx, sy)
         x, y, w, h = st['divider'].get('decorBox', [337, 250, 120, 120])
-        ic = s.get('icon') or dv.get('icon')
+        ic = auto_icon(s.get('icon') or dv.get('icon') or '')
         if s.get('photo'):
             cv.photo(os.path.join(base, s['photo']), x * sx - w * .6, y * sy, w * 2.2, h, radius=6)
-        elif ic and ic in __import__('art').ICONS:
+        elif ic and ic in ART.ICONS:
             icon(cv, ic, x * sx, y * sy, w, col(st['divider'].get('decorColor', 'main')))
         if dv.get('tabs') or st['divider'].get('tab'):
             tab(cv, i - 1, len(shown), col('accent' if st['divider'].get('tab') else 'main'), 'FFFFFF', num_label(i, 'digits'))

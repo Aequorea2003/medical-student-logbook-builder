@@ -3,13 +3,19 @@
 # Usage: ./make_pdf.sh /abs/config.json "Output Name"     (config "output": "word" | "pdf" | "both", default both)
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"; CFG="$1"; NAME="${2:-Logbook}"
-# Word files from the docx library contain folder entries, which some cloud services refuse to open: remove them
+# Tidy the Word file: drop folder entries (some cloud services refuse them) and write clickable tick boxes
+# as normal text, the way Word itself stores them, so every app shows an empty box
 cleanzip() { python3 - "$1" <<'PY'
-import sys, zipfile, shutil
+import sys, zipfile, shutil, re
 p = sys.argv[1]; t = p + '.tmp'
+sym = re.compile(r'<w:r><w:sym w:char="([0-9A-Fa-f]+)" w:font="([^"]+)"/></w:r>')
+fix = lambda m: f'<w:r><w:rPr><w:rFonts w:ascii="{m[2]}" w:hAnsi="{m[2]}" w:eastAsia="{m[2]}" w:cs="{m[2]}"/></w:rPr><w:t>&#x{m[1]};</w:t></w:r>'
 with zipfile.ZipFile(p) as a, zipfile.ZipFile(t, 'w', zipfile.ZIP_DEFLATED) as b:
     for i in a.infolist():
-        if not i.filename.endswith('/'): b.writestr(i, a.read(i))
+        if i.filename.endswith('/'): continue
+        data = a.read(i)
+        if i.filename == 'word/document.xml': data = sym.sub(fix, data.decode('utf-8')).encode('utf-8')
+        b.writestr(i, data)
 shutil.move(t, p)
 PY
 }

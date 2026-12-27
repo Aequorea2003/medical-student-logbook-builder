@@ -1,46 +1,393 @@
 {
   "name": "Field Journal",
   "description": "Personal, like a notebook. Dotted grid, typewriter labels, a stamp and an edge tab.",
-  "defaults": { "type": "muted", "main": "blue" },
-  "fonts": { "heading": "Georgia", "body": "Georgia", "label": "Courier New" },
-  "paper": "F7F3EA", "paperDots": { "gap": 22, "color": "mix:grey:0.62:paper" },
+  "defaults": {
+    "type": "muted",
+    "main": "blue"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "body": "Georgia",
+    "label": "Courier New"
+  },
+  "paper": "F7F3EA",
+  "paperDots": {
+    "gap": 22,
+    "color": "mix:grey:0.62:paper"
+  },
   "header": "dotted",
   "cover": {
-    "fullPhoto": false, "photoBox": [130, 110, 300, 170, 2], "logoBox": [130, 150, 300, 90],
+    "fullPhoto": false,
+    "photoBox": [
+      130,
+      110,
+      300,
+      170,
+      2
+    ],
+    "logoBox": [
+      130,
+      150,
+      300,
+      90
+    ],
     "shapes": [
-      { "rect": [732, 150, 80, 96], "fill": "accent", "radius": 10 },
-      { "poly": [[130, 306], [664, 295], [670, 590], [136, 601]], "fill": "white", "outline": "ink", "width": 1.5 },
-      { "line": [[166, 445], [634, 437]], "color": "mid", "width": 1.2, "dash": [1, 4] }, { "line": [[166, 480], [634, 472]], "color": "mid", "width": 1.2, "dash": [1, 4] },
-      { "line": [[166, 515], [634, 507]], "color": "mid", "width": 1.2, "dash": [1, 4] }, { "line": [[166, 550], [634, 542]], "color": "mid", "width": 1.2, "dash": [1, 4] },
-      { "ellipse": [520, 690, 150, 150], "outline": "accent", "width": 3 },
-      { "draw_text": "CLINICAL", "at": [595, 735], "size": 13, "color": "accent", "mono": true, "rot": -12 },
-      { "draw_text": "YEAR", "at": [595, 763], "size": 24, "color": "accent", "mono": true, "bold": true, "rot": -12 },
-      { "draw_text": "{yearDots}", "at": [595, 792], "size": 13, "color": "accent", "mono": true, "rot": -12 } ],
+      {
+        "rect": [
+          732,
+          150,
+          80,
+          96
+        ],
+        "fill": "accent",
+        "radius": 10
+      },
+      {
+        "poly": [
+          [
+            130,
+            306
+          ],
+          [
+            664,
+            295
+          ],
+          [
+            670,
+            590
+          ],
+          [
+            136,
+            601
+          ]
+        ],
+        "fill": "white",
+        "outline": "ink",
+        "width": 1.5
+      },
+      {
+        "line": [
+          [
+            166,
+            445
+          ],
+          [
+            634,
+            437
+          ]
+        ],
+        "color": "mid",
+        "width": 1.2,
+        "dash": [
+          1,
+          4
+        ]
+      },
+      {
+        "line": [
+          [
+            166,
+            480
+          ],
+          [
+            634,
+            472
+          ]
+        ],
+        "color": "mid",
+        "width": 1.2,
+        "dash": [
+          1,
+          4
+        ]
+      },
+      {
+        "line": [
+          [
+            166,
+            515
+          ],
+          [
+            634,
+            507
+          ]
+        ],
+        "color": "mid",
+        "width": 1.2,
+        "dash": [
+          1,
+          4
+        ]
+      },
+      {
+        "line": [
+          [
+            166,
+            550
+          ],
+          [
+            634,
+            542
+          ]
+        ],
+        "color": "mid",
+        "width": 1.2,
+        "dash": [
+          1,
+          4
+        ]
+      },
+      {
+        "ellipse": [
+          520,
+          690,
+          150,
+          150
+        ],
+        "outline": "accent",
+        "width": 3
+      },
+      {
+        "draw_text": "CLINICAL",
+        "at": [
+          595,
+          735
+        ],
+        "size": 13,
+        "color": "accent",
+        "mono": true,
+        "rot": -12
+      },
+      {
+        "draw_text": "YEAR",
+        "at": [
+          595,
+          763
+        ],
+        "size": 24,
+        "color": "accent",
+        "mono": true,
+        "bold": true,
+        "rot": -12
+      },
+      {
+        "draw_text": "{yearDots}",
+        "at": [
+          595,
+          792
+        ],
+        "size": 13,
+        "color": "accent",
+        "mono": true,
+        "rot": -12
+      }
+    ],
     "text": [
-      { "t": "{abbr}", "x": 732, "y": 184, "w": 62, "size": 20, "bold": true, "font": "label", "color": "white", "align": "center" },
-      { "t": "Logbook No. 01", "x": 166, "y": 328, "w": 400, "size": 14, "bold": true, "caps": true, "ls": 3, "font": "label", "color": "subtext" },
-      { "t": "{kicker}", "x": 164, "y": 352, "w": 480, "size": 40, "color": "ink" },
-      { "t": "name", "x": 166, "y": 424, "w": 90, "size": 13, "font": "label", "color": "subtext" },
-      { "t": "{name}", "x": 256, "y": 421, "w": 380, "size": 17, "color": "ink" },
-      { "t": "id", "x": 166, "y": 459, "w": 90, "size": 13, "font": "label", "color": "subtext" },
-      { "t": "{id}", "x": 256, "y": 456, "w": 380, "size": 17, "color": "ink" },
-      { "t": "group", "x": 166, "y": 494, "w": 90, "size": 13, "font": "label", "color": "subtext" },
-      { "t": "{group}", "x": 256, "y": 491, "w": 380, "size": 17, "color": "ink" },
-      { "t": "dates", "x": 166, "y": 529, "w": 90, "size": 13, "font": "label", "color": "subtext" },
-      { "t": "{dates}", "x": 256, "y": 526, "w": 380, "size": 17, "color": "ink" },
-      { "t": "{uni}", "x": 130, "y": 1052, "w": 600, "size": 13, "font": "label", "color": "subtext" }
+      {
+        "t": "{abbr}",
+        "x": 732,
+        "y": 184,
+        "w": 62,
+        "size": 20,
+        "bold": true,
+        "font": "label",
+        "color": "white",
+        "align": "center"
+      },
+      {
+        "t": "Logbook No. 01",
+        "x": 166,
+        "y": 328,
+        "w": 400,
+        "size": 14,
+        "bold": true,
+        "caps": true,
+        "ls": 3,
+        "font": "label",
+        "color": "subtext"
+      },
+      {
+        "t": "{kicker}",
+        "x": 164,
+        "y": 352,
+        "w": 480,
+        "size": 40,
+        "color": "ink"
+      },
+      {
+        "t": "name",
+        "x": 166,
+        "y": 424,
+        "w": 90,
+        "size": 13,
+        "font": "label",
+        "color": "subtext"
+      },
+      {
+        "t": "{name}",
+        "x": 256,
+        "y": 421,
+        "w": 380,
+        "size": 17,
+        "color": "ink"
+      },
+      {
+        "t": "id",
+        "x": 166,
+        "y": 459,
+        "w": 90,
+        "size": 13,
+        "font": "label",
+        "color": "subtext"
+      },
+      {
+        "t": "{id}",
+        "x": 256,
+        "y": 456,
+        "w": 380,
+        "size": 17,
+        "color": "ink"
+      },
+      {
+        "t": "group",
+        "x": 166,
+        "y": 494,
+        "w": 90,
+        "size": 13,
+        "font": "label",
+        "color": "subtext"
+      },
+      {
+        "t": "{group}",
+        "x": 256,
+        "y": 491,
+        "w": 380,
+        "size": 17,
+        "color": "ink"
+      },
+      {
+        "t": "dates",
+        "x": 166,
+        "y": 529,
+        "w": 90,
+        "size": 13,
+        "font": "label",
+        "color": "subtext"
+      },
+      {
+        "t": "{dates}",
+        "x": 256,
+        "y": 526,
+        "w": 380,
+        "size": 17,
+        "color": "ink"
+      },
+      {
+        "t": "{uni}",
+        "x": 130,
+        "y": 1052,
+        "w": 600,
+        "size": 13,
+        "font": "label",
+        "color": "subtext"
+      }
+    ],
+    "iconBox": [
+      575,
+      318,
+      56,
+      "subtext"
     ]
   },
   "divider": {
-    "number": "digits", "tab": true, "decorBox": [110, 300, 100, 100],
-    "shapes": [ { "rect": [110, 556, 460, 46], "fill": "white", "if": "need" }, { "rect": [110, 556, 4, 46], "fill": "accent", "if": "need" } ],
+    "number": "digits",
+    "tab": true,
+    "decorBox": [
+      110,
+      300,
+      100,
+      100
+    ],
+    "shapes": [
+      {
+        "rect": [
+          110,
+          556,
+          460,
+          46
+        ],
+        "fill": "white",
+        "if": "need"
+      },
+      {
+        "rect": [
+          110,
+          556,
+          4,
+          46
+        ],
+        "fill": "accent",
+        "if": "need"
+      }
+    ],
     "text": [
-      { "t": "[ Section {num} ]", "x": 110, "y": 428, "w": 500, "size": 16, "bold": true, "caps": true, "ls": 3, "font": "label", "color": "subtext" },
-      { "t": "{section}", "x": 106, "y": 456, "w": 640, "size": 48, "color": "ink" },
-      { "t": "to do: {boxes}  {need}", "x": 128, "y": 569, "w": 440, "size": 15, "font": "label", "color": "ink", "boxColor": "subtext", "if": "need" },
-      { "t": "{subtitle}", "x": 110, "y": 630, "w": 560, "size": 15, "italic": true, "color": "subtext", "if": "subtitle" }
+      {
+        "t": "[ Section {num} ]",
+        "x": 110,
+        "y": 428,
+        "w": 500,
+        "size": 16,
+        "bold": true,
+        "caps": true,
+        "ls": 3,
+        "font": "label",
+        "color": "subtext"
+      },
+      {
+        "t": "{section}",
+        "x": 106,
+        "y": 456,
+        "w": 640,
+        "size": 48,
+        "color": "ink"
+      },
+      {
+        "t": "to do: {boxes}  {need}",
+        "x": 128,
+        "y": 569,
+        "w": 440,
+        "size": 15,
+        "font": "label",
+        "color": "ink",
+        "boxColor": "subtext",
+        "if": "need"
+      },
+      {
+        "t": "{subtitle}",
+        "x": 110,
+        "y": 630,
+        "w": 560,
+        "size": 15,
+        "italic": true,
+        "color": "subtext",
+        "if": "subtitle"
+      }
     ]
   },
-  "form": { "titleAlign": "left", "titleSize": 30, "titleBold": false, "subColor": "subtext", "subFont": "label", "heading": "label", "headingSize": 15,
-            "info": "tint", "infoLabelFont": "label", "lines": "dotted", "check": "square", "sig": "box", "pageNumber": "left", "pageFont": "label" }
+  "form": {
+    "titleAlign": "left",
+    "titleSize": 30,
+    "titleBold": false,
+    "subColor": "subtext",
+    "subFont": "label",
+    "heading": "label",
+    "headingSize": 15,
+    "info": "tint",
+    "infoLabelFont": "label",
+    "lines": "dotted",
+    "check": "square",
+    "sig": "box",
+    "pageNumber": "left",
+    "pageFont": "label"
+  }
 }

@@ -85,6 +85,12 @@
         "ls": 1,
         "color": "subtext"
       }
+    ],
+    "iconBox": [
+      530,
+      230,
+      80,
+      "white"
     ]
   },
   "divider": {

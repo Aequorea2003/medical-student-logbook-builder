@@ -13,13 +13,12 @@
     "main": "teal"
   },
   "orientation": "portrait",
-  "fill": "hand",
   "output": "both",
   "cover": {
     "photo": "",
     "photoMode": "full",
     "logos": [],
-    "icon": "stethoscope"
+    "icon": "auto"
   },
   "dividers": {
     "icon": "",

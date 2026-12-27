@@ -85,6 +85,12 @@
         "italic": true,
         "color": "subtext"
       }
+    ],
+    "iconBox": [
+      609,
+      900,
+      120,
+      "onmain"
     ]
   },
   "divider": {

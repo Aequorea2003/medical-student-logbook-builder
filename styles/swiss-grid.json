@@ -1,40 +1,307 @@
 {
   "name": "Swiss Grid",
   "description": "Organised and modern. A clear grid, big numbers, left-aligned sans-serif titles.",
-  "defaults": { "type": "vivid", "main": "red" },
-  "fonts": { "heading": "Arial", "body": "Arial" },
+  "defaults": {
+    "type": "vivid",
+    "main": "red"
+  },
+  "fonts": {
+    "heading": "Arial",
+    "body": "Arial"
+  },
   "paper": "white",
   "header": "corner",
   "cover": {
-    "fullPhoto": true, "photoBox": [220, 130, 520, 140, 0], "logoBox": [560, 60, 200, 80],
+    "fullPhoto": true,
+    "photoBox": [
+      220,
+      130,
+      520,
+      140,
+      0
+    ],
+    "logoBox": [
+      560,
+      60,
+      200,
+      80
+    ],
     "shapes": [
-      { "line": [[196, 0], [196, 1123]], "color": "EAEAEA", "width": 1 }, { "line": [[395, 0], [395, 1123]], "color": "EAEAEA", "width": 1 },
-      { "line": [[594, 0], [594, 1123]], "color": "EAEAEA", "width": 1 }, { "rect": [0, 0, 196, 620], "fill": "main" } ],
+      {
+        "line": [
+          [
+            196,
+            0
+          ],
+          [
+            196,
+            1123
+          ]
+        ],
+        "color": "EAEAEA",
+        "width": 1
+      },
+      {
+        "line": [
+          [
+            395,
+            0
+          ],
+          [
+            395,
+            1123
+          ]
+        ],
+        "color": "EAEAEA",
+        "width": 1
+      },
+      {
+        "line": [
+          [
+            594,
+            0
+          ],
+          [
+            594,
+            1123
+          ]
+        ],
+        "color": "EAEAEA",
+        "width": 1
+      },
+      {
+        "rect": [
+          0,
+          0,
+          196,
+          620
+        ],
+        "fill": "main"
+      }
+    ],
     "text": [
-      { "t": "{kicker}", "x": 220, "y": 70, "w": 330, "size": 22, "bold": true, "stack": true, "color": "main" },
-      { "t": "{title}", "x": 212, "y": 292, "w": 560, "size": 150, "bold": true, "stack": true, "ls": -6, "line": 0.86, "color": "ink" },
-      { "t": "Student", "x": 220, "y": 780, "w": 150, "size": 10, "bold": true, "caps": true, "ls": 1, "color": "main" },
-      { "t": "{name}", "x": 220, "y": 796, "w": 170, "size": 15, "color": "ink" },
-      { "t": "ID", "x": 410, "y": 780, "w": 100, "size": 10, "bold": true, "caps": true, "ls": 1, "color": "main" },
-      { "t": "{id}", "x": 410, "y": 796, "w": 120, "size": 15, "color": "ink" },
-      { "t": "Group", "x": 560, "y": 780, "w": 100, "size": 10, "bold": true, "caps": true, "ls": 1, "color": "main", "if": "group" },
-      { "t": "{group}", "x": 560, "y": 796, "w": 100, "size": 15, "color": "ink", "if": "group" },
-      { "t": "{uni1}\n{uni2}", "x": 220, "y": 1040, "w": 300, "size": 13, "color": "grey" },
-      { "t": "{yearShort}", "x": 520, "y": 1036, "w": 234, "size": 40, "bold": true, "align": "right", "color": "ink" }
+      {
+        "t": "{kicker}",
+        "x": 220,
+        "y": 70,
+        "w": 330,
+        "size": 22,
+        "bold": true,
+        "stack": true,
+        "color": "main"
+      },
+      {
+        "t": "{title}",
+        "x": 212,
+        "y": 292,
+        "w": 560,
+        "size": 150,
+        "bold": true,
+        "stack": true,
+        "ls": -6,
+        "line": 0.86,
+        "color": "ink"
+      },
+      {
+        "t": "Student",
+        "x": 220,
+        "y": 780,
+        "w": 150,
+        "size": 10,
+        "bold": true,
+        "caps": true,
+        "ls": 1,
+        "color": "main"
+      },
+      {
+        "t": "{name}",
+        "x": 220,
+        "y": 796,
+        "w": 170,
+        "size": 15,
+        "color": "ink"
+      },
+      {
+        "t": "ID",
+        "x": 410,
+        "y": 780,
+        "w": 100,
+        "size": 10,
+        "bold": true,
+        "caps": true,
+        "ls": 1,
+        "color": "main"
+      },
+      {
+        "t": "{id}",
+        "x": 410,
+        "y": 796,
+        "w": 120,
+        "size": 15,
+        "color": "ink"
+      },
+      {
+        "t": "Group",
+        "x": 560,
+        "y": 780,
+        "w": 100,
+        "size": 10,
+        "bold": true,
+        "caps": true,
+        "ls": 1,
+        "color": "main",
+        "if": "group"
+      },
+      {
+        "t": "{group}",
+        "x": 560,
+        "y": 796,
+        "w": 100,
+        "size": 15,
+        "color": "ink",
+        "if": "group"
+      },
+      {
+        "t": "{uni1}\n{uni2}",
+        "x": 220,
+        "y": 1040,
+        "w": 300,
+        "size": 13,
+        "color": "grey"
+      },
+      {
+        "t": "{yearShort}",
+        "x": 520,
+        "y": 1036,
+        "w": 234,
+        "size": 40,
+        "bold": true,
+        "align": "right",
+        "color": "ink"
+      }
+    ],
+    "iconBox": [
+      58,
+      480,
+      80,
+      "white"
     ]
   },
   "divider": {
-    "number": "digits", "decorBox": [418, 300, 120, 120],
+    "number": "digits",
+    "decorBox": [
+      418,
+      300,
+      120,
+      120
+    ],
     "shapes": [
-      { "line": [[196, 0], [196, 1123]], "color": "EAEAEA", "width": 1 }, { "line": [[395, 0], [395, 1123]], "color": "EAEAEA", "width": 1 },
-      { "line": [[594, 0], [594, 1123]], "color": "EAEAEA", "width": 1 }, { "rect": [418, 440, 56, 56], "fill": "main" } ],
+      {
+        "line": [
+          [
+            196,
+            0
+          ],
+          [
+            196,
+            1123
+          ]
+        ],
+        "color": "EAEAEA",
+        "width": 1
+      },
+      {
+        "line": [
+          [
+            395,
+            0
+          ],
+          [
+            395,
+            1123
+          ]
+        ],
+        "color": "EAEAEA",
+        "width": 1
+      },
+      {
+        "line": [
+          [
+            594,
+            0
+          ],
+          [
+            594,
+            1123
+          ]
+        ],
+        "color": "EAEAEA",
+        "width": 1
+      },
+      {
+        "rect": [
+          418,
+          440,
+          56,
+          56
+        ],
+        "fill": "main"
+      }
+    ],
     "text": [
-      { "t": "{num}", "x": 24, "y": 20, "w": 760, "size": 330, "bold": true, "ls": -18, "color": "ink" },
-      { "t": "{section}", "x": 418, "y": 520, "w": 360, "size": 44, "bold": true, "stack": true, "line": 1.0, "color": "ink" },
-      { "t": "{subtitle}", "x": 418, "y": 660, "w": 340, "size": 14, "color": "grey", "if": "subtitle" },
-      { "t": "{need} needed   {boxes}", "x": 418, "y": 700, "w": 340, "size": 14, "color": "grey", "boxColor": "main", "if": "need" }
+      {
+        "t": "{num}",
+        "x": 24,
+        "y": 20,
+        "w": 760,
+        "size": 330,
+        "bold": true,
+        "ls": -18,
+        "color": "ink"
+      },
+      {
+        "t": "{section}",
+        "x": 418,
+        "y": 520,
+        "w": 360,
+        "size": 44,
+        "bold": true,
+        "stack": true,
+        "line": 1.0,
+        "color": "ink"
+      },
+      {
+        "t": "{subtitle}",
+        "x": 418,
+        "y": 660,
+        "w": 340,
+        "size": 14,
+        "color": "grey",
+        "if": "subtitle"
+      },
+      {
+        "t": "{need} needed   {boxes}",
+        "x": 418,
+        "y": 700,
+        "w": 340,
+        "size": 14,
+        "color": "grey",
+        "boxColor": "main",
+        "if": "need"
+      }
     ]
   },
-  "form": { "titleAlign": "left", "titleSize": 32, "titleBold": true, "subColor": "grey", "heading": "rule", "headingSize": 15,
-            "info": "dark", "lines": "single", "check": "square", "sig": "box", "pageNumber": "right" }
+  "form": {
+    "titleAlign": "left",
+    "titleSize": 32,
+    "titleBold": true,
+    "subColor": "grey",
+    "heading": "rule",
+    "headingSize": 15,
+    "info": "dark",
+    "lines": "single",
+    "check": "square",
+    "sig": "box",
+    "pageNumber": "right"
+  }
 }
