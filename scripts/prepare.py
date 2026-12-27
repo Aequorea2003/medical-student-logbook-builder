@@ -109,8 +109,8 @@ def shapes(cv, items, col, flags, f, sx=1, sy=1):
             if t: cv.text(t, X(s['at'][0]), Y(s['at'][1]), s.get('size', 14), col(s.get('color', 'ink')), bold=s.get('bold'), mono=s.get('mono'), rot=s.get('rot', 0))
         elif 'hearts' in s:
             n = int(flags.get('needN') or 0)
-            if not n: continue
-            cx, y, size, gap = s['hearts']; n = min(n, 12); total = n * size + (n - 1) * gap
+            if not n or n > 12: continue
+            cx, y, size, gap = s['hearts']; total = n * size + (n - 1) * gap
             for i in range(n): icon(cv, 'heart', X(cx) - total / 2 + i * (size + gap), Y(y), size, col(s.get('color', 'mid')), width=2.2)
 
 def main(cfg_path):

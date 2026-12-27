@@ -100,6 +100,42 @@ function tracker(items) {
   ];
 }
 
+// ---------- Log of Patients (a normal section of the logbook; rows stay EMPTY for the student) ----------
+// item: { "type": "lop", "rows": 30, "areas": [["Internal Medicine", 15, "IM"], ["Infectious Disease", 10, "ID"]],
+//         "columns": ["No.", "Date", ...], "title": "Log of Patients" }   areas are optional (one soft colour each)
+function logOfPatients(it = {}) {
+  const T = L.T;
+  const areas = (it.areas || []).map((a, i) => ({ name: a[0], n: +a[1] || 0, key: a[2] || a[0] }));
+  const total = it.rows || areas.reduce((s, a) => s + a.n, 0) || 30;
+  const mix = (h, t) => { const n = parseInt(h, 16); return [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (255 - v) * t).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+  const fillOf = (i) => mix(col('set' + (i % 5)), T.palette.type === 'pastel' ? 0.35 : 0.8);
+  const rowArea = []; areas.forEach((a, i) => { for (let k = 0; k < a.n; k++) rowArea.push(i); });
+  const cols = it.columns || ['No.', 'Date', 'Location', 'Patient', 'File No.', 'CC / Diagnosis', 'Management', 'Learning point'];
+  const base = [520, 760, 1100, 1450, 1080, 2000, 2050, 1500].slice(0, cols.length);
+  while (base.length < cols.length) base.push(1400);
+  const tw = L.TW + 1000;   // the Log of Patients uses narrower side margins (set in build.js)
+  const w = base.map(x => Math.round(x * tw / base.reduce((a, b) => a + b, 0)));
+  const B = { style: D.BorderStyle.SINGLE, size: 6, color: 'FFFFFF' }; const bd = { top: B, bottom: B, left: B, right: B };
+  const c = (t, i, fill, o = {}) => new TableCell({ width: { size: w[i], type: WidthType.DXA }, borders: bd, verticalAlign: VerticalAlign.CENTER, margins: { top: 60, bottom: 60, left: 70, right: 70 },
+    shading: { type: ShadingType.CLEAR, fill, color: 'auto' }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [r(t, { size: o.size || 18, color: o.color || '262626', bold: o.bold })] })] });
+  const head = col('head');
+  const hrow = () => new TableRow({ tableHeader: true, height: { value: 540, rule: HeightRule.ATLEAST }, children: cols.map((h, i) => c(h, i, head, { color: L.onFill(head), bold: true })) });
+  const rows = Array.from({ length: total }, (_, k) => { const f = rowArea[k] !== undefined ? fillOf(rowArea[k]) : (k % 2 ? col('wash') : 'FFFFFF');
+    return new TableRow({ cantSplit: true, height: { value: L.HAND ? 1250 : 900, rule: HeightRule.ATLEAST }, children: cols.map((_, i) => c(i ? '' : String(k + 1), i, f, { color: head })) }); });
+  const per = it.perPage || (L.HAND ? 10 : 14), out = [...formTitle(it.title || 'Log of Patients', it.subtitle)];
+  for (let s = 0; s < total; s += per) {
+    if (s) out.push(new Paragraph({ pageBreakBefore: true, spacing: { after: 0 }, children: [] }));
+    out.push(new Table({ width: { size: tw, type: WidthType.DXA }, columnWidths: w, rows: [hrow(), ...rows.slice(s, s + per)], layout: TableLayoutType.FIXED }));
+  }
+  if (areas.length) {
+    const lw = Math.round(tw / areas.length);
+    out.push(gap(160), new Table({ width: { size: lw * areas.length, type: WidthType.DXA }, columnWidths: areas.map(() => lw), layout: TableLayoutType.FIXED,
+      rows: [new TableRow({ height: { value: 440, rule: HeightRule.ATLEAST }, children: areas.map((a, i) => new TableCell({ width: { size: lw, type: WidthType.DXA }, borders: bd, verticalAlign: VerticalAlign.CENTER,
+        shading: { type: ShadingType.CLEAR, fill: fillOf(i), color: 'auto' }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [r(`${a.name} · ${a.n}`, { size: 18, color: head })] })] })) })] }));
+  }
+  return out;
+}
+
 // ---------- optional extra pages (item types in config "items") ----------
 const EXTRAS = {
   contacts: (it) => [...formTitle(it.title || 'Contacts and Key Information'),
@@ -122,4 +158,4 @@ const EXTRAS = {
     'Check the requirements card before your last week.'])],
 };
 
-module.exports = { buildForm, checklist, steps, attendance, tracker, studentClose, EXTRAS };
+module.exports = { logOfPatients, buildForm, checklist, steps, attendance, tracker, studentClose, EXTRAS };

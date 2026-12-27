@@ -51,7 +51,7 @@ function placed(el, f, o = {}) {
     parts.forEach((pt, k) => {
       if (pt) kids.push(new TextRun({ text: pt, ...runOpts, break: i && !k && kids.length ? 1 : undefined }));
       else if (i && !k) kids.push(new TextRun({ text: '', break: 1 }));
-      if (k < parts.length - 1) kids.push(new TextRun({ text: Array(Math.min(+f.need || 0, 12)).fill(CHECK).join(' '), ...runOpts, characterSpacing: undefined, color: o.onPhoto ? 'FFFFFF' : col(el.boxColor || el.color) }));
+      if (k < parts.length - 1) if (+f.need <= 12) kids.push(new TextRun({ text: Array(+f.need || 0).fill(CHECK).join(' '), ...runOpts, characterSpacing: undefined, color: o.onPhoto ? 'FFFFFF' : col(el.boxColor || el.color) }));
     });
   });
   const lh = (el.line || 1.18);
@@ -71,7 +71,7 @@ function stack(t) {
   return t.slice(0, at) + '\n' + t.slice(at + 1);
 }
 // header labels: plain paragraphs with tab stops (text frames inside headers are not placed reliably)
-function headerText(els, f) {
+function headerText(els, f, leftM = MARGIN.left) {
   const items = (els || []).map(el => ({ el, t: fill(el.t, f) })).filter(x => x.t).map(x => ({ ...x, t: (x.el.pre || '') + x.t + (x.el.post || '') }));
   if (!items.length) return [];
   const groups = [];
@@ -92,7 +92,7 @@ function headerText(els, f) {
       runs.push(new TextRun({ text: el.caps ? it.t.toUpperCase() : it.t, ...o }));
     });
     const before = Math.max(0, Math.round(g.y * 15) - used);
-    out.push(new Paragraph({ indent: { left: left - MARGIN.left }, tabStops: stops, spacing: { before, after: 0, line: 240 }, children: runs }));
+    out.push(new Paragraph({ indent: { left: left - leftM }, tabStops: stops, spacing: { before, after: 0, line: 240 }, children: runs }));
     used += before + Math.round((g.items[0].el.size || 13) * 1.25 * 15);
   });
   return out;
@@ -127,18 +127,18 @@ function footers() {
 }
 
 // header for content pages: paper + header art (+ label text). First page of each form, or every page for running headers.
-function headerFor(ctx, land) {
+function headerFor(ctx, land, leftM) {
   const kids = [];
   if (land && T.assets.paperLand) kids.push(floatImg(T.assets.paperLand, 0, 0, 1123, 794));
   else if (T.assets.paper && !T.assets.paperFirst) kids.push(fullPage(T.assets.paper));
   let art = T.assets.header && !land ? floatImg(T.assets.header, 0, 0, T.size.w, T.header.h < 1000 ? T.header.h : T.size.h) : null;
   if (T.assets.paperFirst && !land) {   // paper and header art are one picture, so they never cover each other
     const plain = fullPage(T.assets.paper), withArt = fullPage(T.assets.paperFirst);
-    const label = headerText(T.header.text, { ...T.fields, ...ctx });
+    const label = headerText(T.header.text, { ...T.fields, ...ctx }, leftM);
     const mk2 = (a) => new Header({ children: [new Paragraph({ spacing: { before: 0, after: 0, line: 20, lineRule: LineRuleType.EXACT }, children: [a ? withArt : plain] }), ...(a ? label : [])] });
     return { first: mk2(true), default: mk2(!!T.header.every) };
   }
-  const label = headerText(T.header.text, { ...T.fields, ...ctx });
+  const label = headerText(T.header.text, { ...T.fields, ...ctx }, leftM);
   const top = PN.position === 'top-right' ? [new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { before: 400 }, children: pnRuns() })] : [];
   const mk = (withArt) => new Header({ children: [new Paragraph({ spacing: { before: 0, after: 0, line: 20, lineRule: LineRuleType.EXACT }, children: [...kids, ...(withArt && art ? [art] : [])] }), ...(withArt ? label : []), ...top] });
   const every = !!T.header.every;
@@ -153,7 +153,7 @@ function content(children, ctx = {}, o = {}) {
     properties: { titlePage: true, type: o.oddPage ? SectionType.ODD_PAGE : undefined,
       page: { ...pageProps(land, o.margin ? { margin: { ...o.margin, header: 0, footer: 400 } } : { margin: { ...MARGIN, top: topMargin(), header: 0, footer: 560 } }),
         pageNumbers: firstContent ? { start: 1 } : undefined } },
-    headers: o.nohead ? { default: empty() } : headerFor(ctx, land),
+    headers: o.nohead ? { default: empty() } : headerFor(ctx, land, o.margin ? o.margin.left : MARGIN.left),
     footers: o.nofoot ? { default: emptyF() } : (() => { const ft = footers(); return { first: ft.default, ...ft }; })(),
     children });
   firstContent = false;
@@ -172,7 +172,7 @@ const contentsStyle = CONF.contents === true ? 'list' : (CONF.contents || 'none'
 if (contentsStyle !== 'none') {
   const rows = T.dividers.map((d, i) => {
     const row = [d.num || String(i + 1), d.title];
-    if (contentsStyle === 'progress') row.push(d.need ? `${d.need}   ` + Array(Math.min(+d.need, 12)).fill(CHECK).join(' ') : '');
+    if (contentsStyle === 'progress') row.push(d.need ? `${d.need}   ` + (+d.need <= 12 ? Array(+d.need).fill(CHECK).join(' ') : '') : '');
     if (contentsStyle === 'pages') row.push(TOC ? String(TOC[i] ?? '') : '');
     return row;
   });
@@ -203,6 +203,7 @@ let dIdx = 0;
     const repeat = Math.max(1, it.copies || 1);
     for (let c = 0; c < repeat; c++) {
       if (it.type === 'attendance') content(F.attendance(it).el, ctx, { land: true, margin: { top: 700, bottom: 400, left: 720, right: 720 } });
+      else if (it.type === 'lop') content(F.logOfPatients(it), ctx, { margin: { top: topMargin(), bottom: 900, left: MARGIN.left - 500, right: MARGIN.right - 500 } });
       else content(ITEMS[it.type](it), ctx);
     }
   });

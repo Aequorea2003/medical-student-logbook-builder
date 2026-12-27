@@ -55,11 +55,12 @@
       "title": "Log of Patients",
       "items": [
         {
-          "type": "blank"
+          "type": "lop",
+          "rows": 30
         }
       ],
-      "subtitle": "30 patients, filled in as you go",
-      "need": 0
+      "subtitle": "Fill in as you go",
+      "need": 30
     },
     {
       "title": "Case Write-ups",

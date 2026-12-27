@@ -1,3 +1,0 @@
-{ "title": "Log of Patients",
-  "rows": [["IM", "", "", "", "", "", "", ""], ["IM", "", "", "", "", "", "", ""], ["ID", "", "", "", "", "", "", ""], ["Derma", "", "", "", "", "", "", ""]],
-  "legend": [["Internal Medicine · 15", "IM"], ["Infectious Disease · 10", "ID"], ["Dermatology · 5", "Derma"]] }

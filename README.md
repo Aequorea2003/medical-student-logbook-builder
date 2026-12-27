@@ -5,13 +5,13 @@ A Claude skill that builds your clinical rotation logbook before your block star
 ![The 8 styles](docs/screenshots/00-styles-overview.png)
 
 ## What it does
-- **Builds your logbook** from your university's official logbook (or a list of requirements). It finds every form (Mini-CEX, DOPS, case discussion, history...), asks how many of each you need, and builds the cover, section pages, contents and forms.
+- **Builds your logbook** from your university's official logbook (or a list of requirements). It finds every requirement (Mini-CEX, DOPS, case discussion, history, Log of Patients...), asks how many of each you need, and builds the cover, section pages, contents and forms.
 - **Designs it your way:** 8 styles, 8 colour types and any main colour, colours matched from a picture, 12 header shapes, your own photos and logos. Or send a design you like or an old logbook, and it makes something in that spirit.
 - **Official forms your way:** keep them untouched, just recolour them, redesign them, or rebuild them with a cleaner layout.
 - **Collects your finished cases** and puts them in the right place.
 - **Types up handwriting** from photos.
 - **After you write:** grammar and language check, patient-privacy flags, an overall review with advice, and a final check of what's still missing before you submit.
-- **Extras:** contents with progress tick boxes, how-to page, contacts, timetable, learning objectives, reflection and notes pages, attendance sheet, signature tracker, Log of Patients, and a requirements card for your phone.
+- **Extras:** contents with progress tick boxes, how-to page, contacts, timetable, learning objectives, reflection and notes pages, attendance sheet, signature tracker, and a requirements card for your phone.
 - **Print or digital:** for printing it adds binding margins, starts sections on right-hand pages, and has an ink-saver mode.
 
 ## What it does *not* do
@@ -65,7 +65,7 @@ Pick a colour type, then any colour by name or hex code. Or send a picture and t
 
 ## Extra pages
 ![Extra pages](docs/screenshots/13-extra-pages.png)
-![Log of Patients and phone card](docs/screenshots/14-log-and-phone-card.png)
+![Phone card](docs/screenshots/14-phone-card.png)
 
 *All sample data and example forms are made up. No university's forms are included.*
 
@@ -77,7 +77,7 @@ Pick a colour type, then any colour by name or hex code. Or send a picture and t
 ## How it works
 1. **Share** your official logbook, inspiration and finished cases (all optional).
 2. **Confirm** in one go: requirements and how many of each form, how to treat the official forms, the design (quick: style, colour type, colour, cover), basics, print or digital, extras.
-3. **Get** your logbook as Word and/or PDF, plus the Log of Patients and phone card if you want them.
+3. **Get** your logbook as Word and/or PDF, plus the phone card if you want it.
 4. **Come back** when you've filled it in for the language check, privacy flags, overall review and final completeness check.
 
 ## Your university's forms
@@ -97,7 +97,7 @@ scripts/
   build.js               cover, contents, section pages, forms, page numbers
   forms.js               generic form builder and extra pages (no university forms)
   lib.js                 shared building blocks
-  lop.js                 Log of Patients
+  lop.js                 Log of Patients as a separate file (optional)
   requirements_card.py   phone wallpaper card
   merge_pdf.py           keep official PDF pages untouched
   toc_pages.py           page numbers for the contents page

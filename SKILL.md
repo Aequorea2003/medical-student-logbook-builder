@@ -38,7 +38,7 @@ If they share nothing, go to Step 2 and ask about requirements directly.
 
 Use the question tool when available. Ask in this order, and give each option its one-line description so the student knows what they are choosing. Defaults apply to anything they skip.
 
-**A. Requirements.** Show every form you found and ask how many of each they need, e.g. "Mini-CEX: how many? DOPS: how many? History: how many?". Also confirm the other sections (Log of Patients, attendance...). Colleges often change requirements without updating the file: **the student's updates always win.** No official file? Ask them to list their sections and numbers.
+**A. Requirements.** Show every form you found and ask how many of each they need, e.g. "Mini-CEX: how many? DOPS: how many? History: how many?". Also confirm the other sections their logbook has, such as attendance or a Log of Patients (if required: how many patients; split by area only if their college asks for that). Colleges often change requirements without updating the file: **the student's updates always win.** No official file? Ask them to list their sections and numbers.
 
 **B. Official forms: how should I treat them?**
 - **Keep them exactly as they are:** the official pages untouched, with my cover and section pages around them (PDF, built with `merge_pdf.py`).
@@ -89,13 +89,14 @@ Copy the skill folder to the working directory. Scripts use Node `docx`, Python 
    - **Design:** `style` (a style name, a path to a style file, or a mix like `{"base": "swiss-grid", "cover": "editorial", "header": "wave"}`), `colours` (`{"type": "pastel", "main": "pink"}`, `{"custom": ["#hex", ...]}` or `{"picture": "photo.jpg"}`), `orientation`, `font`, `headingFont`, `fill` (`hand` or `computer`), `header`, `cover` (`photo`, `photoMode` `full` or `framed`, `logos`, `icon`), `dividers` (`number`, `icon`, `tabs`), `contents`, `pageNumbers` (`position`, `format`, `dividers`), `print` (`printed`, `binding`, `doubleSided`, `inkSaver`), `backCover`, `formLook`, `output`
    - **`sections`** in the confirmed order. Each gets a section page unless `"divider": false`. Add `subtitle`, `need` (number required, shown as tick boxes), `photo` or `icon`. Item types:
      - `form` + `spec`: **any form, rebuilt from the student's own official logbook.** The spec lists title, info fields and blocks (headings, writing lines, checklists, numbered steps, rating tables, tables, boxes, action plan). See `buildForm` in `scripts/forms.js`. Add `"copies": 4` to repeat a form.
+     - `lop`: the **Log of Patients**, only if their logbook requires one, like any other form. Default: one plain list for all patients (+ `rows`, optional `columns` copied from their official log). Only if their college splits patients by area, add `areas` as `[["Internal Medicine", 15, "IM"], ...]` for one soft colour per area with a key. 10 rows per page (14 if typed). Rows stay empty for the student.
      - `attendance` (+ `start`, `weeks`, `duties`), `tracker`, `blank`
      - `custom` (+ `module`, `fn`): finished cases written with the `lib.js` helpers (see `example_case.js`)
      - extras: `howto`, `contacts`, `timetable`, `objectives`, `reflection`, `notes`
    - **No university forms ship with this skill.** Every official form is rebuilt each time from the file the student provides, for their personal use. Never add a university's form wording to the skill files.
 2. **Custom design from inspiration:** write a style file in the working folder (copy the nearest style in `styles/` and change it; the format is in `styles/README.md`), then set `"style": "./my-style.json"`. Keep the design rules below.
 3. Run `scripts/make_pdf.sh /abs/config.json "<Name> - <Block> Logbook"`. It runs `prepare.py` (colours and pictures) then `build.js` (the Word file), then makes the PDF. With `"contents": "pages"` it builds twice to fill in real page numbers.
-4. **Log of Patients** (only if required) is a separate file: `LOGBOOK_CONFIG=... LOP_ROWS=rows.json node scripts/lop.js`. 10 rows per page, one soft colour per area, a legend. Rows stay empty for the student.
+4. **Log of Patients** (only if required) goes inside the logbook as a normal section (item type `lop`), with its section page and "needed" count like any other requirement. Only if the student asks for it as a separate file too: `LOGBOOK_CONFIG=... node scripts/lop.js`.
 5. **Keep official forms untouched (B1):** build the cover and section pages, then `scripts/merge_pdf.py plan.json final.pdf` to put the official pages in order.
 6. **Rebuilt forms:** one `form` spec per official form. Keep the official wording and numbering (even if it skips a number). Specs stay in the student's working folder and are never saved into the skill.
 7. **Requirements card:** `scripts/requirements_card.py config.json card.png`. It also prints the text version.
