@@ -2,6 +2,8 @@
 
 A Claude skill that builds your clinical rotation logbook before your block starts: matched to your university's requirements and forms, in a design you choose, as Word and/or PDF.
 
+**[⬇ Download the latest version](../../releases/latest)** · then add it to Claude as a skill (see [Install](#install))
+
 ![The 8 styles](docs/screenshots/00-styles-overview.png)
 
 ## What it does
